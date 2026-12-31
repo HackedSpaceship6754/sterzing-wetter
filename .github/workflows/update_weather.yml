@@ -1,0 +1,111 @@
+name: Update Weather Forecast & Deploy Pages
+
+on:
+  schedule:
+    # Alle 3 Stunden zur Minute 15 (vermeidet GitHub-Lastspitzen zur vollen Stunde;
+    # die aktuelle 10-Minuten-Messung von 37100MS liegt dann bereits vor).
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "!docs/data/forecast.json"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "sterzing-wetter-pipeline"
+  cancel-in-progress: false
+
+jobs:
+  update-forecast:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Python-Abhängigkeiten installieren
+        run: pip install -r requirements.txt
+
+      - name: Rollendes SQLite-Archiv laden (Release data-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data
+          if gh release view data-latest >/dev/null 2>&1; then
+            echo "Release 'data-latest' gefunden – lade weather_archive.sqlite.gz ..."
+            gh release download data-latest --pattern "weather_archive.sqlite.gz" --dir data --clobber || true
+          else
+            echo "Erster Lauf: Release 'data-latest' existiert noch nicht."
+          fi
+          python scripts/run_update.py --unpack-gz
+
+      - name: Messdaten, Modelle & ML-Pipeline ausführen
+        run: python scripts/run_update.py
+
+      - name: Rollendes SQLite-Archiv komprimieren & als Release Asset speichern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/run_update.py --pack-gz
+          if gh release view data-latest >/dev/null 2>&1; then
+            gh release upload data-latest data/weather_archive.sqlite.gz --clobber
+          else
+            gh release create data-latest data/weather_archive.sqlite.gz \
+              --target main \
+              --title "Rolling SQLite Weather Archive (data-latest)" \
+              --notes "Automatisch aktualisiertes SQLite-Wetterarchiv (außerhalb des Git-Verlaufs, 1:1 Synology-kompatibel)." \
+              --prerelease
+          fi
+
+      - name: Aktuelle docs/data/forecast.json ins Repo committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/forecast.json
+          if git diff --cached --quiet; then
+            echo "Keine Änderung an docs/data/forecast.json."
+          else
+            git commit -m "chore(data): update forecast.json [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+  deploy-pages:
+    needs: [update-forecast]
+    if: always() && (needs.update-forecast.result == 'success' || needs.update-forecast.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Aktuellsten Stand von main auschecken
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: GitHub Pages konfigurieren
+        uses: actions/configure-pages@v5
+
+      - name: Ordner docs/ als Pages-Artefakt packen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
