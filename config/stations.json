@@ -1,0 +1,99 @@
+{
+  "project": {
+    "name": "Sterzing & Rosskopf Wetter-System",
+    "timezone": "Europe/Rome",
+    "ml_horizon_hours": 48,
+    "trend_horizon_days": 7
+  },
+  "targets": {
+    "sterzing": {
+      "id": "sterzing",
+      "name": "Sterzing Stadt",
+      "station_code": "37100MS",
+      "source": "suedtirol_opendata",
+      "lat": 46.885048,
+      "lon": 11.438553,
+      "elevation_m": 939,
+      "ml_enabled": true,
+      "ml_horizon_hours": 48,
+      "trend_horizon_days": 7,
+      "role": "primary_target"
+    },
+    "rosskopf": {
+      "id": "rosskopf",
+      "name": "Rosskopf Bergstation",
+      "station_code": null,
+      "source": "open_meteo_proxy",
+      "lat": 46.912385,
+      "lon": 11.397495,
+      "elevation_m": 1860,
+      "ml_enabled": false,
+      "disclaimer_de": "Unkorrigierter Multi-Modell- und Höhenvergleich für die Bergstation Rosskopf (1.860 m). Keine eigene amtliche Ziel-Wetterstation am Standort – kein ML-Training.",
+      "role": "mountain_proxy"
+    }
+  },
+  "reference_stations": [
+    {
+      "id": "ridnaun",
+      "name": "Ridnaun",
+      "station_code": "34500MS",
+      "source": "suedtirol_opendata",
+      "enabled": true
+    },
+    {
+      "id": "pflersch",
+      "name": "Pflersch",
+      "station_code": "31410MS",
+      "source": "suedtirol_opendata",
+      "enabled": true
+    },
+    {
+      "id": "pfitsch",
+      "name": "Pfitsch",
+      "station_code": "33500MS",
+      "source": "suedtirol_opendata",
+      "enabled": true
+    },
+    {
+      "id": "ratschings",
+      "name": "Ratschings",
+      "station_code": "35205SF",
+      "source": "suedtirol_opendata",
+      "enabled": true
+    },
+    {
+      "id": "jaufenkamm",
+      "name": "Jaufenkamm",
+      "station_code": "35100WS",
+      "source": "suedtirol_opendata",
+      "enabled": true
+    },
+    {
+      "id": "brenner",
+      "name": "Brenner / Nordseite",
+      "station_code": null,
+      "source": "geosphere_austria",
+      "enabled": false,
+      "optional": true,
+      "notes": "Optionaler Nordseiten-Referenzpunkt über GeoSphere Austria."
+    }
+  ],
+  "optional_sensors": [
+    {
+      "id": "sonnenhang_diy",
+      "name": "Privater DIY-Sensor Sonnenhang",
+      "lat": 46.890508,
+      "lon": 11.379240,
+      "enabled": false,
+      "use_as_target": false,
+      "role": "optional_feature_only",
+      "notes": "Standardmäßig deaktiviert. Später nur optional als Zusatz-Feature für Inversion/Kaltluftabfluss, niemals als Zielwert für Sterzing."
+    }
+  ],
+  "storage": {
+    "sqlite_path": "data/weather_archive.sqlite",
+    "forecast_output_path": "docs/data/forecast.json",
+    "release_tag": "data-latest",
+    "release_asset_name": "weather_archive.sqlite.gz"
+  }
+}
