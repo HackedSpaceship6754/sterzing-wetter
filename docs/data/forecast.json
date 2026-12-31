@@ -1,0 +1,5063 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-31T11:34:47Z",
+  "generated_at_local": "2026-12-31T12:34",
+  "timezone": "Europe/Rome",
+  "model_run_utc": {
+    "sterzing": "2026-12-31T11:00:00Z",
+    "rosskopf": "2026-12-31T11:00:00Z"
+  },
+  "models_meta": [
+    {
+      "id": "icon_d2",
+      "label": "ICON-D2 (2.2 km)"
+    },
+    {
+      "id": "meteoswiss_icon_ch1",
+      "label": "ICON-CH1 (1 km)"
+    },
+    {
+      "id": "meteofrance_arome_france_hd",
+      "label": "AROME HD (1.5 km)"
+    },
+    {
+      "id": "icon_eu",
+      "label": "ICON-EU (7 km)"
+    },
+    {
+      "id": "ecmwf_ifs025",
+      "label": "ECMWF IFS"
+    },
+    {
+      "id": "ecmwf_aifs025_single",
+      "label": "ECMWF AIFS (AI)"
+    }
+  ],
+  "status": {
+    "ml_mode": "beta",
+    "beta_badge": true,
+    "evaluation_source": "proxy_validation",
+    "live_pairs_count": 0,
+    "live_pairs_required": 120,
+    "fallback_active": false,
+    "fallback_reason": null,
+    "metrics": {
+      "temp_c": {
+        "ml_mae": 0.375,
+        "baseline_mae": 0.792,
+        "ml_rmse": 0.593,
+        "baseline_rmse": 1.034,
+        "skill_pct": 52.7,
+        "fallback_active": false,
+        "fallback_reason": null,
+        "train_rows": 585,
+        "val_rows": 147
+      },
+      "wind_speed_kmh": {
+        "ml_mae": 0.442,
+        "baseline_mae": 2.094,
+        "ml_rmse": 0.909,
+        "baseline_rmse": 2.827,
+        "skill_pct": 78.9,
+        "fallback_active": false,
+        "fallback_reason": null,
+        "train_rows": 585,
+        "val_rows": 147
+      },
+      "precip_mm": {
+        "ml_mae": 0.007,
+        "baseline_mae": 0.032,
+        "ml_rmse": 0.024,
+        "baseline_rmse": 0.092,
+        "skill_pct": 78.6,
+        "fallback_active": false,
+        "fallback_reason": null,
+        "train_rows": 585,
+        "val_rows": 147
+      }
+    }
+  },
+  "locations": {
+    "sterzing": {
+      "id": "sterzing",
+      "name": "Sterzing Stadt",
+      "station_code": "37100MS",
+      "lat": 46.885048,
+      "lon": 11.438553,
+      "elevation_m": 939,
+      "ml_enabled": true,
+      "ml_horizon_hours": 48,
+      "latest_observation": {
+        "station_code": "37100MS",
+        "observed_at_utc": "2026-12-31T11:10:00Z",
+        "observed_at_local": "2026-12-31T12:10:00",
+        "temp_c": 0.9,
+        "rel_humidity_pct": 100.0,
+        "pressure_hpa": 1006.7,
+        "precip_mm": 6.1,
+        "wind_speed_kmh": 0.7,
+        "wind_gust_kmh": 3.2,
+        "wind_dir": "S",
+        "global_rad_wm2": 68.0
+      },
+      "hourly_48h": [
+        {
+          "time_utc": "2026-12-31T11:00:00Z",
+          "time_local": "2026-12-31T12:00",
+          "lead_hours": 0,
+          "source_mode": "ml_beta",
+          "temp_c": 3.1,
+          "temp_raw_median_c": 3.8,
+          "temp_min_c": 0.6,
+          "temp_max_c": 5.8,
+          "precip_mm": 0.1,
+          "precip_raw_median_mm": 0.3,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.1,
+          "wind_gust_kmh": 8.6,
+          "rel_humidity_pct": 84.0,
+          "cloud_cover_pct": 97.0,
+          "freezing_level_m": 1500,
+          "snowline_m": 1250,
+          "models": {
+            "icon_d2": {
+              "t": 0.6,
+              "p": 0.4,
+              "w": 4.0
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 3.0,
+              "p": 0.0,
+              "w": 2.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 5.8,
+              "p": 0.0,
+              "w": 4.0
+            },
+            "icon_eu": {
+              "t": 3.9,
+              "p": 0.3,
+              "w": 5.8
+            },
+            "ecmwf_ifs025": {
+              "t": 5.4,
+              "p": 0.2,
+              "w": 10.8
+            },
+            "ecmwf_aifs025_single": {
+              "t": 3.7,
+              "p": 0.5,
+              "w": 7.7
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T12:00:00Z",
+          "time_local": "2026-12-31T13:00",
+          "lead_hours": 1,
+          "source_mode": "ml_beta",
+          "temp_c": 3.0,
+          "temp_raw_median_c": 3.8,
+          "temp_min_c": 0.1,
+          "temp_max_c": 6.7,
+          "precip_mm": 0.1,
+          "precip_raw_median_mm": 0.3,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 2.0,
+          "wind_gust_kmh": 10.1,
+          "rel_humidity_pct": 85.0,
+          "cloud_cover_pct": 97.0,
+          "freezing_level_m": 1500,
+          "snowline_m": 1250,
+          "models": {
+            "icon_d2": {
+              "t": 0.1,
+              "p": 0.4,
+              "w": 2.1
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 3.2,
+              "p": 0.0,
+              "w": 0.4
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 6.7,
+              "p": 0.0,
+              "w": 4.3
+            },
+            "icon_eu": {
+              "t": 4.0,
+              "p": 0.3,
+              "w": 4.5
+            },
+            "ecmwf_ifs025": {
+              "t": 5.6,
+              "p": 0.2,
+              "w": 9.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": 3.5,
+              "p": 0.5,
+              "w": 6.6
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T13:00:00Z",
+          "time_local": "2026-12-31T14:00",
+          "lead_hours": 2,
+          "source_mode": "ml_beta",
+          "temp_c": 3.1,
+          "temp_raw_median_c": 3.6,
+          "temp_min_c": 0.2,
+          "temp_max_c": 7.1,
+          "precip_mm": 0.4,
+          "precip_raw_median_mm": 0.5,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.5,
+          "wind_gust_kmh": 10.4,
+          "rel_humidity_pct": 86.0,
+          "cloud_cover_pct": 98.0,
+          "freezing_level_m": 1480,
+          "snowline_m": 1230,
+          "models": {
+            "icon_d2": {
+              "t": 0.2,
+              "p": 0.8,
+              "w": 1.1
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 3.3,
+              "p": 0.0,
+              "w": 2.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 7.1,
+              "p": 0.1,
+              "w": 6.3
+            },
+            "icon_eu": {
+              "t": 4.0,
+              "p": 0.2,
+              "w": 4.3
+            },
+            "ecmwf_ifs025": {
+              "t": 5.2,
+              "p": 1.2,
+              "w": 4.9
+            },
+            "ecmwf_aifs025_single": {
+              "t": 3.1,
+              "p": 1.0,
+              "w": 5.1
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T14:00:00Z",
+          "time_local": "2026-12-31T15:00",
+          "lead_hours": 3,
+          "source_mode": "ml_beta",
+          "temp_c": 2.9,
+          "temp_raw_median_c": 3.2,
+          "temp_min_c": 0.6,
+          "temp_max_c": 7.2,
+          "precip_mm": 0.5,
+          "precip_raw_median_mm": 0.6,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.7,
+          "wind_gust_kmh": 9.7,
+          "rel_humidity_pct": 90.0,
+          "cloud_cover_pct": 99.0,
+          "freezing_level_m": 1430,
+          "snowline_m": 1180,
+          "models": {
+            "icon_d2": {
+              "t": 0.6,
+              "p": 0.7,
+              "w": 1.0
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 2.6,
+              "p": 0.3,
+              "w": 3.3
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 7.2,
+              "p": 0.2,
+              "w": 5.5
+            },
+            "icon_eu": {
+              "t": 3.8,
+              "p": 0.4,
+              "w": 4.5
+            },
+            "ecmwf_ifs025": {
+              "t": 4.4,
+              "p": 1.2,
+              "w": 2.5
+            },
+            "ecmwf_aifs025_single": {
+              "t": 2.6,
+              "p": 1.0,
+              "w": 3.3
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T15:00:00Z",
+          "time_local": "2026-12-31T16:00",
+          "lead_hours": 4,
+          "source_mode": "ml_beta",
+          "temp_c": 2.2,
+          "temp_raw_median_c": 2.9,
+          "temp_min_c": 0.7,
+          "temp_max_c": 3.7,
+          "precip_mm": 0.3,
+          "precip_raw_median_mm": 0.8,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 7.9,
+          "wind_gust_kmh": 9.4,
+          "rel_humidity_pct": 92.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1450,
+          "snowline_m": 1200,
+          "models": {
+            "icon_d2": {
+              "t": 0.7,
+              "p": 0.6,
+              "w": 1.0
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 2.2,
+              "p": 0.0,
+              "w": 0.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 3.7,
+              "p": 0.3,
+              "w": 18.7
+            },
+            "icon_eu": {
+              "t": 3.6,
+              "p": 1.0,
+              "w": 2.2
+            },
+            "ecmwf_ifs025": {
+              "t": 3.5,
+              "p": 1.2,
+              "w": 5.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": 1.9,
+              "p": 1.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T16:00:00Z",
+          "time_local": "2026-12-31T17:00",
+          "lead_hours": 5,
+          "source_mode": "ml_beta",
+          "temp_c": 2.0,
+          "temp_raw_median_c": 2.0,
+          "temp_min_c": 1.1,
+          "temp_max_c": 3.8,
+          "precip_mm": 0.3,
+          "precip_raw_median_mm": 0.8,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 8.6,
+          "wind_gust_kmh": 21.6,
+          "rel_humidity_pct": 84.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1440,
+          "snowline_m": 1190,
+          "models": {
+            "icon_d2": {
+              "t": 1.7,
+              "p": 0.0,
+              "w": 12.3
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 1.6,
+              "p": 0.0,
+              "w": 1.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 2.4,
+              "p": 0.7,
+              "w": 10.6
+            },
+            "icon_eu": {
+              "t": 3.8,
+              "p": 2.1,
+              "w": 9.7
+            },
+            "ecmwf_ifs025": {
+              "t": 2.8,
+              "p": 1.2,
+              "w": 5.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": 1.1,
+              "p": 1.0,
+              "w": 0.8
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T17:00:00Z",
+          "time_local": "2026-12-31T18:00",
+          "lead_hours": 6,
+          "source_mode": "ml_beta",
+          "temp_c": 1.3,
+          "temp_raw_median_c": 1.4,
+          "temp_min_c": 0.4,
+          "temp_max_c": 2.4,
+          "precip_mm": 0.3,
+          "precip_raw_median_mm": 0.9,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 10.7,
+          "wind_gust_kmh": 28.1,
+          "rel_humidity_pct": 84.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1260,
+          "snowline_m": 1010,
+          "models": {
+            "icon_d2": {
+              "t": 1.5,
+              "p": 0.2,
+              "w": 7.4
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 1.3,
+              "p": 0.0,
+              "w": 15.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.1,
+              "p": 1.8,
+              "w": 6.9
+            },
+            "icon_eu": {
+              "t": 2.4,
+              "p": 0.9,
+              "w": 5.8
+            },
+            "ecmwf_ifs025": {
+              "t": 1.9,
+              "p": 1.2,
+              "w": 5.5
+            },
+            "ecmwf_aifs025_single": {
+              "t": 0.4,
+              "p": 1.0,
+              "w": 2.4
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T18:00:00Z",
+          "time_local": "2026-12-31T19:00",
+          "lead_hours": 7,
+          "source_mode": "ml_beta",
+          "temp_c": 1.1,
+          "temp_raw_median_c": 1.1,
+          "temp_min_c": -0.2,
+          "temp_max_c": 2.2,
+          "precip_mm": 0.8,
+          "precip_raw_median_mm": 0.8,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.7,
+          "wind_gust_kmh": 15.8,
+          "rel_humidity_pct": 85.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1190,
+          "snowline_m": 940,
+          "models": {
+            "icon_d2": {
+              "t": 0.4,
+              "p": 1.7,
+              "w": 7.1
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 1.0,
+              "p": 0.7,
+              "w": 6.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.6,
+              "p": 0.4,
+              "w": 3.7
+            },
+            "icon_eu": {
+              "t": 2.2,
+              "p": 0.3,
+              "w": 5.5
+            },
+            "ecmwf_ifs025": {
+              "t": 1.1,
+              "p": 1.2,
+              "w": 6.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.2,
+              "p": 1.0,
+              "w": 3.2
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T19:00:00Z",
+          "time_local": "2026-12-31T20:00",
+          "lead_hours": 8,
+          "source_mode": "ml_beta",
+          "temp_c": 1.2,
+          "temp_raw_median_c": 0.5,
+          "temp_min_c": -0.8,
+          "temp_max_c": 2.2,
+          "precip_mm": 0.1,
+          "precip_raw_median_mm": 0.1,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.5,
+          "wind_gust_kmh": 12.2,
+          "rel_humidity_pct": 76.0,
+          "cloud_cover_pct": 90.0,
+          "freezing_level_m": 1250,
+          "snowline_m": 1000,
+          "models": {
+            "icon_d2": {
+              "t": -0.2,
+              "p": 0.2,
+              "w": 6.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 0.9,
+              "p": 0.1,
+              "w": 6.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 2.2,
+              "p": 0.0,
+              "w": 3.9
+            },
+            "icon_eu": {
+              "t": 1.9,
+              "p": 0.0,
+              "w": 4.4
+            },
+            "ecmwf_ifs025": {
+              "t": 0.1,
+              "p": 0.1,
+              "w": 6.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.8,
+              "p": 0.1,
+              "w": 3.2
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T20:00:00Z",
+          "time_local": "2026-12-31T21:00",
+          "lead_hours": 9,
+          "source_mode": "ml_beta",
+          "temp_c": 0.5,
+          "temp_raw_median_c": -0.3,
+          "temp_min_c": -1.4,
+          "temp_max_c": 2.0,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.6,
+          "wind_gust_kmh": 10.8,
+          "rel_humidity_pct": 76.0,
+          "cloud_cover_pct": 67.0,
+          "freezing_level_m": 1250,
+          "snowline_m": 1000,
+          "models": {
+            "icon_d2": {
+              "t": -1.3,
+              "p": 0.0,
+              "w": 5.0
+            },
+            "meteoswiss_icon_ch1": {
+              "t": 0.2,
+              "p": 0.0,
+              "w": 3.7
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 2.0,
+              "p": 0.0,
+              "w": 7.7
+            },
+            "icon_eu": {
+              "t": 1.0,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "ecmwf_ifs025": {
+              "t": -0.8,
+              "p": 0.1,
+              "w": 4.7
+            },
+            "ecmwf_aifs025_single": {
+              "t": -1.4,
+              "p": 0.1,
+              "w": 2.9
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T21:00:00Z",
+          "time_local": "2026-12-31T22:00",
+          "lead_hours": 10,
+          "source_mode": "ml_beta",
+          "temp_c": -0.5,
+          "temp_raw_median_c": -1.0,
+          "temp_min_c": -2.8,
+          "temp_max_c": 1.4,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.6,
+          "wind_gust_kmh": 8.3,
+          "rel_humidity_pct": 75.0,
+          "cloud_cover_pct": 10.0,
+          "freezing_level_m": 1200,
+          "snowline_m": 950,
+          "models": {
+            "icon_d2": {
+              "t": -2.8,
+              "p": 0.0,
+              "w": 4.7
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.1,
+              "p": 0.0,
+              "w": 5.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.4,
+              "p": 0.0,
+              "w": 7.4
+            },
+            "icon_eu": {
+              "t": 0.4,
+              "p": 0.0,
+              "w": 1.6
+            },
+            "ecmwf_ifs025": {
+              "t": -1.9,
+              "p": 0.1,
+              "w": 3.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": -1.9,
+              "p": 0.1,
+              "w": 2.3
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T22:00:00Z",
+          "time_local": "2026-12-31T23:00",
+          "lead_hours": 11,
+          "source_mode": "ml_beta",
+          "temp_c": -1.4,
+          "temp_raw_median_c": -1.4,
+          "temp_min_c": -4.4,
+          "temp_max_c": 0.6,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.1,
+          "wind_gust_kmh": 10.4,
+          "rel_humidity_pct": 73.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1140,
+          "snowline_m": 890,
+          "models": {
+            "icon_d2": {
+              "t": -4.4,
+              "p": 0.0,
+              "w": 2.5
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.4,
+              "p": 0.0,
+              "w": 6.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 0.6,
+              "p": 0.0,
+              "w": 2.5
+            },
+            "icon_eu": {
+              "t": -0.4,
+              "p": 0.0,
+              "w": 2.3
+            },
+            "ecmwf_ifs025": {
+              "t": -3.3,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -2.4,
+              "p": 0.1,
+              "w": 1.6
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T23:00:00Z",
+          "time_local": "2027-01-01T00:00",
+          "lead_hours": 12,
+          "source_mode": "ml_beta",
+          "temp_c": -2.6,
+          "temp_raw_median_c": -2.3,
+          "temp_min_c": -5.1,
+          "temp_max_c": -0.5,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.3,
+          "wind_gust_kmh": 5.8,
+          "rel_humidity_pct": 71.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1090,
+          "snowline_m": 840,
+          "models": {
+            "icon_d2": {
+              "t": -5.1,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.5,
+              "p": 0.0,
+              "w": 5.4
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -1.7,
+              "p": 0.0,
+              "w": 3.5
+            },
+            "icon_eu": {
+              "t": -1.2,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "ecmwf_ifs025": {
+              "t": -4.7,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -2.9,
+              "p": 0.1,
+              "w": 1.1
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T00:00:00Z",
+          "time_local": "2027-01-01T01:00",
+          "lead_hours": 13,
+          "source_mode": "ml_beta",
+          "temp_c": -2.4,
+          "temp_raw_median_c": -2.8,
+          "temp_min_c": -5.8,
+          "temp_max_c": -0.4,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.9,
+          "wind_gust_kmh": 7.2,
+          "rel_humidity_pct": 70.0,
+          "cloud_cover_pct": 70.0,
+          "freezing_level_m": 1040,
+          "snowline_m": 790,
+          "models": {
+            "icon_d2": {
+              "t": -5.1,
+              "p": 0.0,
+              "w": 4.3
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.4,
+              "p": 0.0,
+              "w": 3.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -2.2,
+              "p": 0.0,
+              "w": 3.8
+            },
+            "icon_eu": {
+              "t": -1.9,
+              "p": 0.0,
+              "w": 2.6
+            },
+            "ecmwf_ifs025": {
+              "t": -5.8,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -3.3,
+              "p": 0.1,
+              "w": 1.3
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T01:00:00Z",
+          "time_local": "2027-01-01T02:00",
+          "lead_hours": 14,
+          "source_mode": "ml_beta",
+          "temp_c": -2.0,
+          "temp_raw_median_c": -3.0,
+          "temp_min_c": -6.3,
+          "temp_max_c": -0.8,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.1,
+          "wind_gust_kmh": 6.8,
+          "rel_humidity_pct": 70.0,
+          "cloud_cover_pct": 42.0,
+          "freezing_level_m": 970,
+          "snowline_m": 720,
+          "models": {
+            "icon_d2": {
+              "t": -4.9,
+              "p": 0.0,
+              "w": 3.9
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -1.1,
+              "p": 0.0,
+              "w": 4.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -0.8,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "icon_eu": {
+              "t": -2.4,
+              "p": 0.0,
+              "w": 3.4
+            },
+            "ecmwf_ifs025": {
+              "t": -6.3,
+              "p": 0.1,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -3.7,
+              "p": 0.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T02:00:00Z",
+          "time_local": "2027-01-01T03:00",
+          "lead_hours": 15,
+          "source_mode": "ml_beta",
+          "temp_c": -2.0,
+          "temp_raw_median_c": -3.6,
+          "temp_min_c": -6.5,
+          "temp_max_c": -0.2,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.8,
+          "wind_gust_kmh": 6.5,
+          "rel_humidity_pct": 69.0,
+          "cloud_cover_pct": 32.0,
+          "freezing_level_m": 940,
+          "snowline_m": 690,
+          "models": {
+            "icon_d2": {
+              "t": -4.5,
+              "p": 0.0,
+              "w": 2.9
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -1.1,
+              "p": 0.0,
+              "w": 5.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -0.2,
+              "p": 0.0,
+              "w": 2.6
+            },
+            "icon_eu": {
+              "t": -3.0,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_ifs025": {
+              "t": -6.5,
+              "p": 0.1,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -4.2,
+              "p": 0.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T03:00:00Z",
+          "time_local": "2027-01-01T04:00",
+          "lead_hours": 16,
+          "source_mode": "ml_beta",
+          "temp_c": -2.0,
+          "temp_raw_median_c": -3.5,
+          "temp_min_c": -6.7,
+          "temp_max_c": -0.9,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.2,
+          "wind_gust_kmh": 6.1,
+          "rel_humidity_pct": 68.0,
+          "cloud_cover_pct": 22.0,
+          "freezing_level_m": 860,
+          "snowline_m": 610,
+          "models": {
+            "icon_d2": {
+              "t": -3.8,
+              "p": 0.0,
+              "w": 3.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -1.8,
+              "p": 0.0,
+              "w": 4.3
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -0.9,
+              "p": 0.0,
+              "w": 3.6
+            },
+            "icon_eu": {
+              "t": -3.3,
+              "p": 0.0,
+              "w": 3.4
+            },
+            "ecmwf_ifs025": {
+              "t": -6.7,
+              "p": 0.1,
+              "w": 3.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -4.5,
+              "p": 0.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T04:00:00Z",
+          "time_local": "2027-01-01T05:00",
+          "lead_hours": 17,
+          "source_mode": "ml_beta",
+          "temp_c": -3.4,
+          "temp_raw_median_c": -4.0,
+          "temp_min_c": -7.4,
+          "temp_max_c": -1.7,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.3,
+          "wind_gust_kmh": 5.8,
+          "rel_humidity_pct": 64.0,
+          "cloud_cover_pct": 57.0,
+          "freezing_level_m": 860,
+          "snowline_m": 610,
+          "models": {
+            "icon_d2": {
+              "t": -4.6,
+              "p": 0.0,
+              "w": 3.6
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -1.8,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -1.7,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "icon_eu": {
+              "t": -3.5,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "ecmwf_ifs025": {
+              "t": -7.4,
+              "p": 0.0,
+              "w": 2.6
+            },
+            "ecmwf_aifs025_single": {
+              "t": -4.8,
+              "p": 0.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T05:00:00Z",
+          "time_local": "2027-01-01T06:00",
+          "lead_hours": 18,
+          "source_mode": "ml_beta",
+          "temp_c": -4.3,
+          "temp_raw_median_c": -4.5,
+          "temp_min_c": -8.1,
+          "temp_max_c": -2.5,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.5,
+          "wind_gust_kmh": 5.4,
+          "rel_humidity_pct": 64.0,
+          "cloud_cover_pct": 8.0,
+          "freezing_level_m": 820,
+          "snowline_m": 570,
+          "models": {
+            "icon_d2": {
+              "t": -5.3,
+              "p": 0.0,
+              "w": 3.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.5,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -2.8,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "icon_eu": {
+              "t": -4.0,
+              "p": 0.0,
+              "w": 1.9
+            },
+            "ecmwf_ifs025": {
+              "t": -8.1,
+              "p": 0.0,
+              "w": 2.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -4.9,
+              "p": 0.0,
+              "w": 1.6
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T06:00:00Z",
+          "time_local": "2027-01-01T07:00",
+          "lead_hours": 19,
+          "source_mode": "ml_beta",
+          "temp_c": -4.7,
+          "temp_raw_median_c": -4.7,
+          "temp_min_c": -8.4,
+          "temp_max_c": -2.7,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.6,
+          "wind_gust_kmh": 4.7,
+          "rel_humidity_pct": 62.0,
+          "cloud_cover_pct": 3.0,
+          "freezing_level_m": 800,
+          "snowline_m": 550,
+          "models": {
+            "icon_d2": {
+              "t": -5.6,
+              "p": 0.0,
+              "w": 4.9
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.7,
+              "p": 0.0,
+              "w": 2.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.1,
+              "p": 0.0,
+              "w": 3.8
+            },
+            "icon_eu": {
+              "t": -4.6,
+              "p": 0.0,
+              "w": 2.9
+            },
+            "ecmwf_ifs025": {
+              "t": -8.4,
+              "p": 0.0,
+              "w": 2.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -4.8,
+              "p": 0.0,
+              "w": 1.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T07:00:00Z",
+          "time_local": "2027-01-01T08:00",
+          "lead_hours": 20,
+          "source_mode": "ml_beta",
+          "temp_c": -4.8,
+          "temp_raw_median_c": -4.8,
+          "temp_min_c": -8.2,
+          "temp_max_c": -3.4,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 2.4,
+          "wind_gust_kmh": 5.4,
+          "rel_humidity_pct": 62.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 750,
+          "snowline_m": 500,
+          "models": {
+            "icon_d2": {
+              "t": -5.8,
+              "p": 0.0,
+              "w": 3.4
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -3.4,
+              "p": 0.0,
+              "w": 0.4
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.7,
+              "p": 0.0,
+              "w": 3.3
+            },
+            "icon_eu": {
+              "t": -5.2,
+              "p": 0.0,
+              "w": 2.6
+            },
+            "ecmwf_ifs025": {
+              "t": -8.2,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -4.4,
+              "p": 0.0,
+              "w": 2.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T08:00:00Z",
+          "time_local": "2027-01-01T09:00",
+          "lead_hours": 21,
+          "source_mode": "ml_beta",
+          "temp_c": -4.7,
+          "temp_raw_median_c": -4.7,
+          "temp_min_c": -7.5,
+          "temp_max_c": -3.4,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 2.4,
+          "wind_gust_kmh": 4.0,
+          "rel_humidity_pct": 64.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 740,
+          "snowline_m": 490,
+          "models": {
+            "icon_d2": {
+              "t": -5.6,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -3.5,
+              "p": 0.0,
+              "w": 0.4
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.4,
+              "p": 0.0,
+              "w": 2.3
+            },
+            "icon_eu": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 3.0
+            },
+            "ecmwf_ifs025": {
+              "t": -7.5,
+              "p": 0.0,
+              "w": 4.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -3.7,
+              "p": 0.0,
+              "w": 3.6
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T09:00:00Z",
+          "time_local": "2027-01-01T10:00",
+          "lead_hours": 22,
+          "source_mode": "ml_beta",
+          "temp_c": -2.7,
+          "temp_raw_median_c": -3.8,
+          "temp_min_c": -6.5,
+          "temp_max_c": -0.9,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 1.9,
+          "wind_gust_kmh": 5.0,
+          "rel_humidity_pct": 64.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 780,
+          "snowline_m": 530,
+          "models": {
+            "icon_d2": {
+              "t": -4.5,
+              "p": 0.0,
+              "w": 2.0
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -3.0,
+              "p": 0.0,
+              "w": 0.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -0.9,
+              "p": 0.0,
+              "w": 3.3
+            },
+            "icon_eu": {
+              "t": -5.6,
+              "p": 0.0,
+              "w": 4.0
+            },
+            "ecmwf_ifs025": {
+              "t": -6.5,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -2.8,
+              "p": 0.0,
+              "w": 5.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T10:00:00Z",
+          "time_local": "2027-01-01T11:00",
+          "lead_hours": 23,
+          "source_mode": "ml_beta",
+          "temp_c": -1.3,
+          "temp_raw_median_c": -3.2,
+          "temp_min_c": -4.5,
+          "temp_max_c": 2.4,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 1.5,
+          "wind_gust_kmh": 4.3,
+          "rel_humidity_pct": 64.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 770,
+          "snowline_m": 520,
+          "models": {
+            "icon_d2": {
+              "t": -2.9,
+              "p": 0.0,
+              "w": 1.4
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -3.6,
+              "p": 0.0,
+              "w": 1.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 2.4,
+              "p": 0.0,
+              "w": 1.9
+            },
+            "icon_eu": {
+              "t": -4.5,
+              "p": 0.0,
+              "w": 3.3
+            },
+            "ecmwf_ifs025": {
+              "t": -4.5,
+              "p": 0.0,
+              "w": 6.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -1.9,
+              "p": 0.0,
+              "w": 6.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T11:00:00Z",
+          "time_local": "2027-01-01T12:00",
+          "lead_hours": 24,
+          "source_mode": "ml_beta",
+          "temp_c": -0.1,
+          "temp_raw_median_c": -1.7,
+          "temp_min_c": -2.4,
+          "temp_max_c": 3.7,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 1.5,
+          "wind_gust_kmh": 3.6,
+          "rel_humidity_pct": 61.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 830,
+          "snowline_m": 580,
+          "models": {
+            "icon_d2": {
+              "t": -2.4,
+              "p": 0.0,
+              "w": 1.9
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.3,
+              "p": 0.0,
+              "w": 0.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 3.7,
+              "p": 0.0,
+              "w": 1.6
+            },
+            "icon_eu": {
+              "t": -0.8,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "ecmwf_ifs025": {
+              "t": -2.2,
+              "p": 0.0,
+              "w": 7.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -1.1,
+              "p": 0.0,
+              "w": 8.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T12:00:00Z",
+          "time_local": "2027-01-01T13:00",
+          "lead_hours": 25,
+          "source_mode": "ml_beta",
+          "temp_c": -0.3,
+          "temp_raw_median_c": -0.6,
+          "temp_min_c": -2.6,
+          "temp_max_c": 4.5,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 2.8,
+          "wind_gust_kmh": 7.2,
+          "rel_humidity_pct": 56.0,
+          "cloud_cover_pct": 59.0,
+          "freezing_level_m": 810,
+          "snowline_m": 560,
+          "models": {
+            "icon_d2": {
+              "t": -2.4,
+              "p": 0.0,
+              "w": 1.5
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.6,
+              "p": 0.0,
+              "w": 2.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 4.5,
+              "p": 0.0,
+              "w": 4.2
+            },
+            "icon_eu": {
+              "t": 1.5,
+              "p": 0.0,
+              "w": 8.2
+            },
+            "ecmwf_ifs025": {
+              "t": -0.5,
+              "p": 0.0,
+              "w": 9.5
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.6,
+              "p": 0.0,
+              "w": 9.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T13:00:00Z",
+          "time_local": "2027-01-01T14:00",
+          "lead_hours": 26,
+          "source_mode": "ml_beta",
+          "temp_c": 0.7,
+          "temp_raw_median_c": -0.3,
+          "temp_min_c": -1.1,
+          "temp_max_c": 4.7,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.3,
+          "wind_gust_kmh": 13.3,
+          "rel_humidity_pct": 56.0,
+          "cloud_cover_pct": 62.0,
+          "freezing_level_m": 930,
+          "snowline_m": 680,
+          "models": {
+            "icon_d2": {
+              "t": -1.1,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.8,
+              "p": 0.0,
+              "w": 2.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 4.7,
+              "p": 0.0,
+              "w": 6.1
+            },
+            "icon_eu": {
+              "t": 1.6,
+              "p": 0.0,
+              "w": 8.4
+            },
+            "ecmwf_ifs025": {
+              "t": -0.3,
+              "p": 0.0,
+              "w": 12.9
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.4,
+              "p": 0.1,
+              "w": 10.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T14:00:00Z",
+          "time_local": "2027-01-01T15:00",
+          "lead_hours": 27,
+          "source_mode": "ml_beta",
+          "temp_c": 0.7,
+          "temp_raw_median_c": -0.5,
+          "temp_min_c": -1.2,
+          "temp_max_c": 4.1,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 7.4,
+          "wind_gust_kmh": 17.3,
+          "rel_humidity_pct": 60.0,
+          "cloud_cover_pct": 95.0,
+          "freezing_level_m": 950,
+          "snowline_m": 700,
+          "models": {
+            "icon_d2": {
+              "t": -1.2,
+              "p": 0.0,
+              "w": 4.7
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.6,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 4.1,
+              "p": 0.0,
+              "w": 7.9
+            },
+            "icon_eu": {
+              "t": 1.7,
+              "p": 0.0,
+              "w": 9.0
+            },
+            "ecmwf_ifs025": {
+              "t": -0.9,
+              "p": 0.0,
+              "w": 16.8
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.4,
+              "p": 0.1,
+              "w": 11.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T15:00:00Z",
+          "time_local": "2027-01-01T16:00",
+          "lead_hours": 28,
+          "source_mode": "ml_beta",
+          "temp_c": 0.5,
+          "temp_raw_median_c": -0.6,
+          "temp_min_c": -1.3,
+          "temp_max_c": 3.2,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 7.7,
+          "wind_gust_kmh": 20.2,
+          "rel_humidity_pct": 64.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 970,
+          "snowline_m": 720,
+          "models": {
+            "icon_d2": {
+              "t": -1.2,
+              "p": 0.0,
+              "w": 6.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.7,
+              "p": 0.0,
+              "w": 3.3
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 3.2,
+              "p": 0.0,
+              "w": 8.1
+            },
+            "icon_eu": {
+              "t": 1.6,
+              "p": 0.0,
+              "w": 9.7
+            },
+            "ecmwf_ifs025": {
+              "t": -1.3,
+              "p": 0.0,
+              "w": 19.9
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.5,
+              "p": 0.1,
+              "w": 13.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T16:00:00Z",
+          "time_local": "2027-01-01T17:00",
+          "lead_hours": 29,
+          "source_mode": "ml_beta",
+          "temp_c": 0.0,
+          "temp_raw_median_c": -0.6,
+          "temp_min_c": -2.4,
+          "temp_max_c": 3.0,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 9.5,
+          "wind_gust_kmh": 24.5,
+          "rel_humidity_pct": 68.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 940,
+          "snowline_m": 690,
+          "models": {
+            "icon_d2": {
+              "t": -2.4,
+              "p": 0.0,
+              "w": 10.5
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.7,
+              "p": 0.0,
+              "w": 4.3
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 3.0,
+              "p": 0.0,
+              "w": 10.1
+            },
+            "icon_eu": {
+              "t": 0.4,
+              "p": 0.0,
+              "w": 11.0
+            },
+            "ecmwf_ifs025": {
+              "t": -1.2,
+              "p": 0.2,
+              "w": 21.9
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.6,
+              "p": 0.1,
+              "w": 14.4
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T17:00:00Z",
+          "time_local": "2027-01-01T18:00",
+          "lead_hours": 30,
+          "source_mode": "ml_beta",
+          "temp_c": 0.1,
+          "temp_raw_median_c": -0.8,
+          "temp_min_c": -2.2,
+          "temp_max_c": 3.2,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 12.6,
+          "wind_gust_kmh": 25.9,
+          "rel_humidity_pct": 70.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 910,
+          "snowline_m": 660,
+          "models": {
+            "icon_d2": {
+              "t": -2.2,
+              "p": 0.0,
+              "w": 12.3
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -1.1,
+              "p": 0.0,
+              "w": 2.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 3.2,
+              "p": 0.0,
+              "w": 12.2
+            },
+            "icon_eu": {
+              "t": 0.3,
+              "p": 0.0,
+              "w": 11.5
+            },
+            "ecmwf_ifs025": {
+              "t": -1.0,
+              "p": 0.2,
+              "w": 23.5
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.7,
+              "p": 0.1,
+              "w": 15.1
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T18:00:00Z",
+          "time_local": "2027-01-01T19:00",
+          "lead_hours": 31,
+          "source_mode": "ml_beta",
+          "temp_c": 0.1,
+          "temp_raw_median_c": -0.8,
+          "temp_min_c": -1.7,
+          "temp_max_c": 2.6,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 13.6,
+          "wind_gust_kmh": 28.4,
+          "rel_humidity_pct": 72.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 920,
+          "snowline_m": 670,
+          "models": {
+            "icon_d2": {
+              "t": -1.7,
+              "p": 0.0,
+              "w": 10.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -0.9,
+              "p": 0.0,
+              "w": 7.2
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 2.6,
+              "p": 0.0,
+              "w": 13.1
+            },
+            "icon_eu": {
+              "t": 0.6,
+              "p": 0.0,
+              "w": 12.5
+            },
+            "ecmwf_ifs025": {
+              "t": -0.8,
+              "p": 0.2,
+              "w": 23.7
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.7,
+              "p": 0.1,
+              "w": 15.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T19:00:00Z",
+          "time_local": "2027-01-01T20:00",
+          "lead_hours": 32,
+          "source_mode": "ml_beta",
+          "temp_c": -0.3,
+          "temp_raw_median_c": -0.6,
+          "temp_min_c": -2.7,
+          "temp_max_c": 2.3,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.2,
+          "wind_speed_kmh": 11.5,
+          "wind_gust_kmh": 31.8,
+          "rel_humidity_pct": 77.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 990,
+          "snowline_m": 740,
+          "models": {
+            "icon_d2": {
+              "t": -2.7,
+              "p": 0.0,
+              "w": 6.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 2.3,
+              "p": 0.0,
+              "w": 8.5
+            },
+            "icon_eu": {
+              "t": 0.4,
+              "p": 0.0,
+              "w": 11.8
+            },
+            "ecmwf_ifs025": {
+              "t": -0.7,
+              "p": 0.6,
+              "w": 22.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.6,
+              "p": 0.5,
+              "w": 15.1
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T20:00:00Z",
+          "time_local": "2027-01-01T21:00",
+          "lead_hours": 33,
+          "source_mode": "ml_beta",
+          "temp_c": -0.4,
+          "temp_raw_median_c": -0.3,
+          "temp_min_c": -2.6,
+          "temp_max_c": 1.4,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.1,
+          "snowfall_cm": 0.2,
+          "wind_speed_kmh": 11.9,
+          "wind_gust_kmh": 23.4,
+          "rel_humidity_pct": 80.0,
+          "cloud_cover_pct": 99.0,
+          "freezing_level_m": 985,
+          "snowline_m": 735,
+          "models": {
+            "icon_d2": {
+              "t": -2.6,
+              "p": 0.0,
+              "w": 11.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.4,
+              "p": 0.0,
+              "w": 7.9
+            },
+            "icon_eu": {
+              "t": -0.1,
+              "p": 0.1,
+              "w": 11.8
+            },
+            "ecmwf_ifs025": {
+              "t": -0.6,
+              "p": 0.6,
+              "w": 19.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.3,
+              "p": 0.5,
+              "w": 14.4
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T21:00:00Z",
+          "time_local": "2027-01-01T22:00",
+          "lead_hours": 34,
+          "source_mode": "ml_beta",
+          "temp_c": -0.3,
+          "temp_raw_median_c": 0.0,
+          "temp_min_c": -1.7,
+          "temp_max_c": 0.9,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.2,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 10.8,
+          "wind_gust_kmh": 23.0,
+          "rel_humidity_pct": 83.0,
+          "cloud_cover_pct": 96.0,
+          "freezing_level_m": 1020,
+          "snowline_m": 770,
+          "models": {
+            "icon_d2": {
+              "t": -1.7,
+              "p": 0.0,
+              "w": 11.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 0.9,
+              "p": 0.0,
+              "w": 6.5
+            },
+            "icon_eu": {
+              "t": 0.1,
+              "p": 0.2,
+              "w": 12.1
+            },
+            "ecmwf_ifs025": {
+              "t": -0.5,
+              "p": 0.6,
+              "w": 16.8
+            },
+            "ecmwf_aifs025_single": {
+              "t": 0.0,
+              "p": 0.5,
+              "w": 13.3
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T22:00:00Z",
+          "time_local": "2027-01-01T23:00",
+          "lead_hours": 35,
+          "source_mode": "ml_beta",
+          "temp_c": 0.2,
+          "temp_raw_median_c": 0.3,
+          "temp_min_c": -1.6,
+          "temp_max_c": 1.0,
+          "precip_mm": 0.1,
+          "precip_raw_median_mm": 0.2,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 8.2,
+          "wind_gust_kmh": 22.4,
+          "rel_humidity_pct": 85.0,
+          "cloud_cover_pct": 98.0,
+          "freezing_level_m": 1060,
+          "snowline_m": 810,
+          "models": {
+            "icon_d2": {
+              "t": -1.6,
+              "p": 0.0,
+              "w": 9.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.0,
+              "p": 0.2,
+              "w": 3.5
+            },
+            "icon_eu": {
+              "t": 0.4,
+              "p": 0.2,
+              "w": 10.9
+            },
+            "ecmwf_ifs025": {
+              "t": -0.5,
+              "p": 0.1,
+              "w": 15.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": 0.3,
+              "p": 0.5,
+              "w": 11.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T23:00:00Z",
+          "time_local": "2027-01-02T00:00",
+          "lead_hours": 36,
+          "source_mode": "ml_beta",
+          "temp_c": 0.6,
+          "temp_raw_median_c": 0.5,
+          "temp_min_c": -1.5,
+          "temp_max_c": 1.0,
+          "precip_mm": 0.1,
+          "precip_raw_median_mm": 0.2,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.8,
+          "wind_gust_kmh": 19.6,
+          "rel_humidity_pct": 87.0,
+          "cloud_cover_pct": 98.0,
+          "freezing_level_m": 1100,
+          "snowline_m": 850,
+          "models": {
+            "icon_d2": {
+              "t": -1.5,
+              "p": 0.0,
+              "w": 6.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.0,
+              "p": 0.3,
+              "w": 3.6
+            },
+            "icon_eu": {
+              "t": 0.5,
+              "p": 0.2,
+              "w": 7.6
+            },
+            "ecmwf_ifs025": {
+              "t": -0.6,
+              "p": 0.1,
+              "w": 13.6
+            },
+            "ecmwf_aifs025_single": {
+              "t": 0.5,
+              "p": 0.5,
+              "w": 10.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T00:00:00Z",
+          "time_local": "2027-01-02T01:00",
+          "lead_hours": 37,
+          "source_mode": "ml_beta",
+          "temp_c": 0.2,
+          "temp_raw_median_c": 0.4,
+          "temp_min_c": -2.2,
+          "temp_max_c": 0.9,
+          "precip_mm": 0.3,
+          "precip_raw_median_mm": 0.2,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.4,
+          "wind_gust_kmh": 13.3,
+          "rel_humidity_pct": 89.0,
+          "cloud_cover_pct": 96.0,
+          "freezing_level_m": 1090,
+          "snowline_m": 840,
+          "models": {
+            "icon_d2": {
+              "t": -2.2,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 0.9,
+              "p": 1.2,
+              "w": 6.2
+            },
+            "icon_eu": {
+              "t": 0.4,
+              "p": 0.2,
+              "w": 5.9
+            },
+            "ecmwf_ifs025": {
+              "t": -0.6,
+              "p": 0.1,
+              "w": 12.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": 0.6,
+              "p": 0.5,
+              "w": 9.4
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T01:00:00Z",
+          "time_local": "2027-01-02T02:00",
+          "lead_hours": 38,
+          "source_mode": "ml_beta",
+          "temp_c": -0.1,
+          "temp_raw_median_c": 0.3,
+          "temp_min_c": -2.0,
+          "temp_max_c": 1.0,
+          "precip_mm": 0.2,
+          "precip_raw_median_mm": 0.3,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.5,
+          "wind_gust_kmh": 11.1,
+          "rel_humidity_pct": 89.0,
+          "cloud_cover_pct": 90.0,
+          "freezing_level_m": 1020,
+          "snowline_m": 770,
+          "models": {
+            "icon_d2": {
+              "t": -2.0,
+              "p": 0.0,
+              "w": 4.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.0,
+              "p": 0.5,
+              "w": 3.6
+            },
+            "icon_eu": {
+              "t": 0.3,
+              "p": 0.1,
+              "w": 5.4
+            },
+            "ecmwf_ifs025": {
+              "t": -0.7,
+              "p": 0.4,
+              "w": 10.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": 0.5,
+              "p": 0.3,
+              "w": 8.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T02:00:00Z",
+          "time_local": "2027-01-02T03:00",
+          "lead_hours": 39,
+          "source_mode": "ml_beta",
+          "temp_c": -0.0,
+          "temp_raw_median_c": 0.1,
+          "temp_min_c": -2.1,
+          "temp_max_c": 1.2,
+          "precip_mm": 0.3,
+          "precip_raw_median_mm": 0.3,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.4,
+          "wind_gust_kmh": 12.1,
+          "rel_humidity_pct": 88.0,
+          "cloud_cover_pct": 84.0,
+          "freezing_level_m": 1005,
+          "snowline_m": 755,
+          "models": {
+            "icon_d2": {
+              "t": -2.1,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.2,
+              "p": 0.6,
+              "w": 5.4
+            },
+            "icon_eu": {
+              "t": 0.1,
+              "p": 0.0,
+              "w": 5.1
+            },
+            "ecmwf_ifs025": {
+              "t": -0.8,
+              "p": 0.4,
+              "w": 8.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": 0.3,
+              "p": 0.3,
+              "w": 6.6
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T03:00:00Z",
+          "time_local": "2027-01-02T04:00",
+          "lead_hours": 40,
+          "source_mode": "ml_beta",
+          "temp_c": -0.4,
+          "temp_raw_median_c": -0.1,
+          "temp_min_c": -2.6,
+          "temp_max_c": 1.4,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 4.6,
+          "wind_gust_kmh": 10.8,
+          "rel_humidity_pct": 86.0,
+          "cloud_cover_pct": 76.0,
+          "freezing_level_m": 980,
+          "snowline_m": 730,
+          "models": {
+            "icon_d2": {
+              "t": -2.6,
+              "p": 0.0,
+              "w": 3.7
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.4,
+              "p": 0.0,
+              "w": 5.1
+            },
+            "icon_eu": {
+              "t": -0.1,
+              "p": 0.0,
+              "w": 5.1
+            },
+            "ecmwf_ifs025": {
+              "t": -0.9,
+              "p": 0.4,
+              "w": 7.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.1,
+              "p": 0.3,
+              "w": 4.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T04:00:00Z",
+          "time_local": "2027-01-02T05:00",
+          "lead_hours": 41,
+          "source_mode": "ml_beta",
+          "temp_c": -0.6,
+          "temp_raw_median_c": -0.5,
+          "temp_min_c": -3.3,
+          "temp_max_c": 1.5,
+          "precip_mm": 0.1,
+          "precip_raw_median_mm": 0.1,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 4.5,
+          "wind_gust_kmh": 9.6,
+          "rel_humidity_pct": 85.0,
+          "cloud_cover_pct": 88.0,
+          "freezing_level_m": 940,
+          "snowline_m": 690,
+          "models": {
+            "icon_d2": {
+              "t": -3.3,
+              "p": 0.0,
+              "w": 4.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.5,
+              "p": 0.1,
+              "w": 3.7
+            },
+            "icon_eu": {
+              "t": -0.5,
+              "p": 0.0,
+              "w": 4.7
+            },
+            "ecmwf_ifs025": {
+              "t": -1.0,
+              "p": 0.3,
+              "w": 6.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.4,
+              "p": 0.3,
+              "w": 3.7
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T05:00:00Z",
+          "time_local": "2027-01-02T06:00",
+          "lead_hours": 42,
+          "source_mode": "ml_beta",
+          "temp_c": -0.8,
+          "temp_raw_median_c": -1.2,
+          "temp_min_c": -3.6,
+          "temp_max_c": 1.4,
+          "precip_mm": 0.2,
+          "precip_raw_median_mm": 0.3,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 5.1,
+          "wind_gust_kmh": 10.1,
+          "rel_humidity_pct": 85.0,
+          "cloud_cover_pct": 62.0,
+          "freezing_level_m": 910,
+          "snowline_m": 660,
+          "models": {
+            "icon_d2": {
+              "t": -3.6,
+              "p": 0.0,
+              "w": 4.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.4,
+              "p": 0.4,
+              "w": 6.1
+            },
+            "icon_eu": {
+              "t": -1.2,
+              "p": 0.0,
+              "w": 4.3
+            },
+            "ecmwf_ifs025": {
+              "t": -1.2,
+              "p": 0.3,
+              "w": 6.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.7,
+              "p": 0.3,
+              "w": 2.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T06:00:00Z",
+          "time_local": "2027-01-02T07:00",
+          "lead_hours": 43,
+          "source_mode": "ml_beta",
+          "temp_c": -0.8,
+          "temp_raw_median_c": -1.2,
+          "temp_min_c": -3.5,
+          "temp_max_c": 1.7,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 4.4,
+          "wind_gust_kmh": 10.1,
+          "rel_humidity_pct": 82.0,
+          "cloud_cover_pct": 94.0,
+          "freezing_level_m": 885,
+          "snowline_m": 635,
+          "models": {
+            "icon_d2": {
+              "t": -3.5,
+              "p": 0.0,
+              "w": 4.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.7,
+              "p": 0.0,
+              "w": 3.8
+            },
+            "icon_eu": {
+              "t": -1.9,
+              "p": 0.0,
+              "w": 4.4
+            },
+            "ecmwf_ifs025": {
+              "t": -1.2,
+              "p": 0.3,
+              "w": 6.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.9,
+              "p": 0.3,
+              "w": 1.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T07:00:00Z",
+          "time_local": "2027-01-02T08:00",
+          "lead_hours": 44,
+          "source_mode": "ml_beta",
+          "temp_c": -0.7,
+          "temp_raw_median_c": -0.9,
+          "temp_min_c": -3.5,
+          "temp_max_c": 1.7,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.1,
+          "wind_gust_kmh": 11.4,
+          "rel_humidity_pct": 83.0,
+          "cloud_cover_pct": 77.0,
+          "freezing_level_m": 870,
+          "snowline_m": 620,
+          "models": {
+            "icon_d2": {
+              "t": -3.5,
+              "p": 0.0,
+              "w": 5.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 1.7,
+              "p": 0.0,
+              "w": 4.9
+            },
+            "icon_eu": {
+              "t": -2.4,
+              "p": 0.0,
+              "w": 3.3
+            },
+            "ecmwf_ifs025": {
+              "t": -0.9,
+              "p": 0.3,
+              "w": 6.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.8,
+              "p": 0.1,
+              "w": 1.8
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T08:00:00Z",
+          "time_local": "2027-01-02T09:00",
+          "lead_hours": 45,
+          "source_mode": "ml_beta",
+          "temp_c": -1.1,
+          "temp_raw_median_c": -0.7,
+          "temp_min_c": -5.0,
+          "temp_max_c": 2.1,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.6,
+          "wind_gust_kmh": 11.5,
+          "rel_humidity_pct": 80.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 810,
+          "snowline_m": 560,
+          "models": {
+            "icon_d2": {
+              "t": -5.0,
+              "p": 0.0,
+              "w": 4.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 2.1,
+              "p": 0.0,
+              "w": 3.3
+            },
+            "icon_eu": {
+              "t": -2.5,
+              "p": 0.0,
+              "w": 3.0
+            },
+            "ecmwf_ifs025": {
+              "t": -0.3,
+              "p": 0.3,
+              "w": 6.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.7,
+              "p": 0.1,
+              "w": 1.6
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T09:00:00Z",
+          "time_local": "2027-01-02T10:00",
+          "lead_hours": 46,
+          "source_mode": "ml_beta",
+          "temp_c": -0.4,
+          "temp_raw_median_c": -0.5,
+          "temp_min_c": -2.7,
+          "temp_max_c": 3.0,
+          "precip_mm": 0.0,
+          "precip_raw_median_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.6,
+          "wind_gust_kmh": 8.1,
+          "rel_humidity_pct": 78.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 905,
+          "snowline_m": 655,
+          "models": {
+            "icon_d2": {
+              "t": -2.7,
+              "p": 0.0,
+              "w": 3.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": 3.0,
+              "p": 0.0,
+              "w": 5.1
+            },
+            "icon_eu": {
+              "t": -2.1,
+              "p": 0.0,
+              "w": 2.8
+            },
+            "ecmwf_ifs025": {
+              "t": 0.3,
+              "p": 0.3,
+              "w": 6.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.5,
+              "p": 0.1,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T10:00:00Z",
+          "time_local": "2027-01-02T11:00",
+          "lead_hours": 47,
+          "source_mode": "ml_beta",
+          "temp_c": 0.1,
+          "temp_raw_median_c": -0.1,
+          "temp_min_c": -0.2,
+          "temp_max_c": 1.2,
+          "precip_mm": 0.1,
+          "precip_raw_median_mm": 0.1,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.3,
+          "wind_gust_kmh": 15.9,
+          "rel_humidity_pct": 80.0,
+          "cloud_cover_pct": 99.0,
+          "freezing_level_m": 1170,
+          "snowline_m": 920,
+          "models": {
+            "icon_eu": {
+              "t": -0.1,
+              "p": 0.0,
+              "w": 4.3
+            },
+            "ecmwf_ifs025": {
+              "t": 1.2,
+              "p": 0.1,
+              "w": 5.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -0.2,
+              "p": 0.1,
+              "w": 1.9
+            }
+          }
+        }
+      ],
+      "daily_7d": [
+        {
+          "date": "2026-12-31",
+          "mode": "ml_beta",
+          "hours_count": 12,
+          "temp_min_c": -1.4,
+          "temp_max_c": 3.1,
+          "spread_min_c": -4.4,
+          "spread_max_c": 7.2,
+          "precip_sum_mm": 2.9,
+          "snowfall_sum_cm": 0.0,
+          "wind_max_kmh": 10.7,
+          "gust_max_kmh": 28.1,
+          "cloud_avg_pct": 80.0,
+          "snowline_min_m": 890,
+          "snowline_max_m": 1250
+        },
+        {
+          "date": "2027-01-01",
+          "mode": "ml_beta",
+          "hours_count": 24,
+          "temp_min_c": -4.8,
+          "temp_max_c": 0.7,
+          "spread_min_c": -8.4,
+          "spread_max_c": 4.7,
+          "precip_sum_mm": 0.1,
+          "snowfall_sum_cm": 0.4,
+          "wind_max_kmh": 13.6,
+          "gust_max_kmh": 31.8,
+          "cloud_avg_pct": 52.0,
+          "snowline_min_m": 490,
+          "snowline_max_m": 840
+        },
+        {
+          "date": "2027-01-02",
+          "mode": "raw_multi_model_trend",
+          "hours_count": 24,
+          "temp_min_c": -1.9,
+          "temp_max_c": 2.0,
+          "spread_min_c": -5.0,
+          "spread_max_c": 3.0,
+          "precip_sum_mm": 2.9,
+          "snowfall_sum_cm": 1.0,
+          "wind_max_kmh": 7.9,
+          "gust_max_kmh": 25.8,
+          "cloud_avg_pct": 94.0,
+          "snowline_min_m": 560,
+          "snowline_max_m": 1060
+        },
+        {
+          "date": "2027-01-03",
+          "mode": "raw_multi_model_trend",
+          "hours_count": 24,
+          "temp_min_c": -4.8,
+          "temp_max_c": -2.1,
+          "spread_min_c": -5.0,
+          "spread_max_c": -1.7,
+          "precip_sum_mm": 3.6,
+          "snowfall_sum_cm": 2.4,
+          "wind_max_kmh": 9.9,
+          "gust_max_kmh": 41.0,
+          "cloud_avg_pct": 99.0,
+          "snowline_min_m": 610,
+          "snowline_max_m": 810
+        },
+        {
+          "date": "2027-01-04",
+          "mode": "raw_multi_model_trend",
+          "hours_count": 24,
+          "temp_min_c": -5.9,
+          "temp_max_c": -4.5,
+          "spread_min_c": -6.9,
+          "spread_max_c": -2.4,
+          "precip_sum_mm": 3.2,
+          "snowfall_sum_cm": 1.8,
+          "wind_max_kmh": 12.6,
+          "gust_max_kmh": 36.1,
+          "cloud_avg_pct": 94.0,
+          "snowline_min_m": 580,
+          "snowline_max_m": 760
+        },
+        {
+          "date": "2027-01-05",
+          "mode": "raw_multi_model_trend",
+          "hours_count": 24,
+          "temp_min_c": -8.6,
+          "temp_max_c": -3.0,
+          "spread_min_c": -10.5,
+          "spread_max_c": -2.3,
+          "precip_sum_mm": 0.9,
+          "snowfall_sum_cm": 0.5,
+          "wind_max_kmh": 10.1,
+          "gust_max_kmh": 33.5,
+          "cloud_avg_pct": 66.0,
+          "snowline_min_m": 630,
+          "snowline_max_m": 939
+        },
+        {
+          "date": "2027-01-06",
+          "mode": "raw_multi_model_trend",
+          "hours_count": 24,
+          "temp_min_c": -7.0,
+          "temp_max_c": 0.7,
+          "spread_min_c": -11.4,
+          "spread_max_c": 2.5,
+          "precip_sum_mm": 6.8,
+          "snowfall_sum_cm": 0.6,
+          "wind_max_kmh": 6.9,
+          "gust_max_kmh": 43.2,
+          "cloud_avg_pct": 67.0,
+          "snowline_min_m": 939,
+          "snowline_max_m": 939
+        }
+      ]
+    },
+    "rosskopf": {
+      "id": "rosskopf",
+      "name": "Rosskopf Bergstation",
+      "station_code": null,
+      "lat": 46.912385,
+      "lon": 11.397495,
+      "elevation_m": 1860,
+      "ml_enabled": false,
+      "disclaimer_de": "Unkorrigierter Multi-Modell- und Höhenvergleich für die Bergstation Rosskopf (1.860 m). Keine eigene amtliche Ziel-Wetterstation am Standort – kein ML-Training.",
+      "hourly_48h": [
+        {
+          "time_utc": "2026-12-31T11:00:00Z",
+          "time_local": "2026-12-31T12:00",
+          "lead_hours": 0,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -2.2,
+          "temp_min_c": -2.7,
+          "temp_max_c": -0.6,
+          "temp_diff_vs_sterzing_c": -5.2,
+          "precip_mm": 0.4,
+          "snowfall_cm": 0.3,
+          "wind_speed_kmh": 9.2,
+          "wind_gust_kmh": 32.4,
+          "rel_humidity_pct": 94.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1670,
+          "snowline_m": 1420,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -2.1,
+              "p": 0.5,
+              "w": 7.3
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.7,
+              "p": 0.0,
+              "w": 14.4
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -0.7,
+              "p": 0.2,
+              "w": 10.9
+            },
+            "icon_eu": {
+              "t": -2.2,
+              "p": 0.6,
+              "w": 4.7
+            },
+            "ecmwf_ifs025": {
+              "t": -0.6,
+              "p": 0.2,
+              "w": 10.8
+            },
+            "ecmwf_aifs025_single": {
+              "t": -2.3,
+              "p": 0.5,
+              "w": 7.7
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T12:00:00Z",
+          "time_local": "2026-12-31T13:00",
+          "lead_hours": 1,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -2.1,
+          "temp_min_c": -2.6,
+          "temp_max_c": -0.4,
+          "temp_diff_vs_sterzing_c": -5.1,
+          "precip_mm": 0.2,
+          "snowfall_cm": 0.2,
+          "wind_speed_kmh": 7.8,
+          "wind_gust_kmh": 32.8,
+          "rel_humidity_pct": 96.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1680,
+          "snowline_m": 1430,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -2.1,
+              "p": 0.1,
+              "w": 6.5
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.6,
+              "p": 0.0,
+              "w": 10.7
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -0.5,
+              "p": 0.2,
+              "w": 11.1
+            },
+            "icon_eu": {
+              "t": -2.1,
+              "p": 0.9,
+              "w": 4.9
+            },
+            "ecmwf_ifs025": {
+              "t": -0.4,
+              "p": 0.2,
+              "w": 9.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -2.5,
+              "p": 0.5,
+              "w": 6.6
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T13:00:00Z",
+          "time_local": "2026-12-31T14:00",
+          "lead_hours": 2,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -1.9,
+          "temp_min_c": -2.9,
+          "temp_max_c": -0.4,
+          "temp_diff_vs_sterzing_c": -5.0,
+          "precip_mm": 0.8,
+          "snowfall_cm": 0.6,
+          "wind_speed_kmh": 5.2,
+          "wind_gust_kmh": 28.4,
+          "rel_humidity_pct": 95.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1690,
+          "snowline_m": 1440,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -2.0,
+              "p": 0.6,
+              "w": 4.0
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.4,
+              "p": 0.2,
+              "w": 10.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -0.4,
+              "p": 0.4,
+              "w": 10.6
+            },
+            "icon_eu": {
+              "t": -1.9,
+              "p": 0.9,
+              "w": 5.3
+            },
+            "ecmwf_ifs025": {
+              "t": -0.8,
+              "p": 1.2,
+              "w": 4.9
+            },
+            "ecmwf_aifs025_single": {
+              "t": -2.9,
+              "p": 1.0,
+              "w": 5.1
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T14:00:00Z",
+          "time_local": "2026-12-31T15:00",
+          "lead_hours": 3,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -2.0,
+          "temp_min_c": -3.4,
+          "temp_max_c": -0.4,
+          "temp_diff_vs_sterzing_c": -4.9,
+          "precip_mm": 0.8,
+          "snowfall_cm": 0.7,
+          "wind_speed_kmh": 3.2,
+          "wind_gust_kmh": 28.1,
+          "rel_humidity_pct": 96.0,
+          "cloud_cover_pct": 99.0,
+          "freezing_level_m": 1690,
+          "snowline_m": 1440,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -2.0,
+              "p": 0.7,
+              "w": 3.2
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.5,
+              "p": 0.3,
+              "w": 9.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -0.4,
+              "p": 0.3,
+              "w": 12.7
+            },
+            "icon_eu": {
+              "t": -2.0,
+              "p": 1.1,
+              "w": 2.0
+            },
+            "ecmwf_ifs025": {
+              "t": -1.6,
+              "p": 1.2,
+              "w": 2.5
+            },
+            "ecmwf_aifs025_single": {
+              "t": -3.4,
+              "p": 1.0,
+              "w": 3.3
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T15:00:00Z",
+          "time_local": "2026-12-31T16:00",
+          "lead_hours": 4,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -2.5,
+          "temp_min_c": -4.1,
+          "temp_max_c": -1.9,
+          "temp_diff_vs_sterzing_c": -4.8,
+          "precip_mm": 1.1,
+          "snowfall_cm": 0.8,
+          "wind_speed_kmh": 3.8,
+          "wind_gust_kmh": 26.3,
+          "rel_humidity_pct": 95.0,
+          "cloud_cover_pct": 99.0,
+          "freezing_level_m": 1680,
+          "snowline_m": 1430,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -2.1,
+              "p": 1.2,
+              "w": 2.5
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.6,
+              "p": 0.0,
+              "w": 10.7
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.8,
+              "p": 0.3,
+              "w": 25.9
+            },
+            "icon_eu": {
+              "t": -1.9,
+              "p": 1.4,
+              "w": 2.3
+            },
+            "ecmwf_ifs025": {
+              "t": -2.5,
+              "p": 1.2,
+              "w": 5.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -4.1,
+              "p": 1.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T16:00:00Z",
+          "time_local": "2026-12-31T17:00",
+          "lead_hours": 5,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -3.4,
+          "temp_min_c": -4.9,
+          "temp_max_c": -2.1,
+          "temp_diff_vs_sterzing_c": -5.4,
+          "precip_mm": 1.1,
+          "snowfall_cm": 0.7,
+          "wind_speed_kmh": 8.6,
+          "wind_gust_kmh": 26.6,
+          "rel_humidity_pct": 90.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1670,
+          "snowline_m": 1420,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -3.6,
+              "p": 0.0,
+              "w": 11.2
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -2.7,
+              "p": 0.0,
+              "w": 7.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.8,
+              "p": 1.7,
+              "w": 13.6
+            },
+            "icon_eu": {
+              "t": -2.1,
+              "p": 1.2,
+              "w": 9.5
+            },
+            "ecmwf_ifs025": {
+              "t": -3.2,
+              "p": 1.2,
+              "w": 5.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": -4.9,
+              "p": 1.0,
+              "w": 0.8
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T17:00:00Z",
+          "time_local": "2026-12-31T18:00",
+          "lead_hours": 6,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -4.5,
+          "temp_min_c": -5.6,
+          "temp_max_c": -2.8,
+          "temp_diff_vs_sterzing_c": -5.8,
+          "precip_mm": 0.9,
+          "snowfall_cm": 0.6,
+          "wind_speed_kmh": 7.9,
+          "wind_gust_kmh": 28.4,
+          "rel_humidity_pct": 92.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1540,
+          "snowline_m": 1290,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -4.4,
+              "p": 0.9,
+              "w": 10.9
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -4.6,
+              "p": 0.0,
+              "w": 18.7
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.6,
+              "p": 2.6,
+              "w": 9.8
+            },
+            "icon_eu": {
+              "t": -2.8,
+              "p": 0.9,
+              "w": 5.9
+            },
+            "ecmwf_ifs025": {
+              "t": -4.1,
+              "p": 1.2,
+              "w": 5.5
+            },
+            "ecmwf_aifs025_single": {
+              "t": -5.6,
+              "p": 1.0,
+              "w": 2.4
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T18:00:00Z",
+          "time_local": "2026-12-31T19:00",
+          "lead_hours": 7,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -4.9,
+          "temp_min_c": -6.2,
+          "temp_max_c": -3.8,
+          "temp_diff_vs_sterzing_c": -6.0,
+          "precip_mm": 1.1,
+          "snowfall_cm": 0.9,
+          "wind_speed_kmh": 8.2,
+          "wind_gust_kmh": 28.4,
+          "rel_humidity_pct": 90.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1520,
+          "snowline_m": 1270,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -4.9,
+              "p": 1.8,
+              "w": 8.0
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -5.0,
+              "p": 2.0,
+              "w": 11.7
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.5,
+              "p": 0.2,
+              "w": 10.2
+            },
+            "icon_eu": {
+              "t": -3.8,
+              "p": 0.0,
+              "w": 8.4
+            },
+            "ecmwf_ifs025": {
+              "t": -4.9,
+              "p": 1.2,
+              "w": 6.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.2,
+              "p": 1.0,
+              "w": 3.2
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T19:00:00Z",
+          "time_local": "2026-12-31T20:00",
+          "lead_hours": 8,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -5.0,
+          "temp_min_c": -6.8,
+          "temp_max_c": -4.1,
+          "temp_diff_vs_sterzing_c": -6.2,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.8,
+          "wind_gust_kmh": 23.0,
+          "rel_humidity_pct": 82.0,
+          "cloud_cover_pct": 93.0,
+          "freezing_level_m": 1520,
+          "snowline_m": 1270,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -5.0,
+              "p": 0.2,
+              "w": 5.5
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -4.9,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.8,
+              "p": 0.0,
+              "w": 6.8
+            },
+            "icon_eu": {
+              "t": -4.1,
+              "p": 0.0,
+              "w": 7.7
+            },
+            "ecmwf_ifs025": {
+              "t": -5.9,
+              "p": 0.1,
+              "w": 6.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.8,
+              "p": 0.1,
+              "w": 3.2
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T20:00:00Z",
+          "time_local": "2026-12-31T21:00",
+          "lead_hours": 9,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.0,
+          "temp_min_c": -7.4,
+          "temp_max_c": -4.5,
+          "temp_diff_vs_sterzing_c": -6.4,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.3,
+          "wind_gust_kmh": 19.1,
+          "rel_humidity_pct": 78.0,
+          "cloud_cover_pct": 45.0,
+          "freezing_level_m": 1490,
+          "snowline_m": 1240,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -5.4,
+              "p": 0.0,
+              "w": 6.3
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -5.3,
+              "p": 0.0,
+              "w": 1.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -6.5,
+              "p": 0.0,
+              "w": 11.4
+            },
+            "icon_eu": {
+              "t": -4.5,
+              "p": 0.0,
+              "w": 6.0
+            },
+            "ecmwf_ifs025": {
+              "t": -6.8,
+              "p": 0.1,
+              "w": 4.7
+            },
+            "ecmwf_aifs025_single": {
+              "t": -7.4,
+              "p": 0.1,
+              "w": 2.9
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T21:00:00Z",
+          "time_local": "2026-12-31T22:00",
+          "lead_hours": 10,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.9,
+          "temp_min_c": -7.9,
+          "temp_max_c": -5.0,
+          "temp_diff_vs_sterzing_c": -6.4,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.4,
+          "wind_gust_kmh": 15.1,
+          "rel_humidity_pct": 76.0,
+          "cloud_cover_pct": 30.0,
+          "freezing_level_m": 1440,
+          "snowline_m": 1190,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -5.7,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -7.7,
+              "p": 0.0,
+              "w": 8.6
+            },
+            "icon_eu": {
+              "t": -5.0,
+              "p": 0.0,
+              "w": 4.8
+            },
+            "ecmwf_ifs025": {
+              "t": -7.9,
+              "p": 0.1,
+              "w": 3.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": -7.9,
+              "p": 0.1,
+              "w": 2.3
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T22:00:00Z",
+          "time_local": "2026-12-31T23:00",
+          "lead_hours": 11,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.1,
+          "temp_min_c": -9.3,
+          "temp_max_c": -5.5,
+          "temp_diff_vs_sterzing_c": -5.7,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.6,
+          "wind_gust_kmh": 13.7,
+          "rel_humidity_pct": 74.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1420,
+          "snowline_m": 1170,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -5.9,
+              "p": 0.0,
+              "w": 4.3
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -6.3,
+              "p": 0.0,
+              "w": 1.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -7.9,
+              "p": 0.0,
+              "w": 11.3
+            },
+            "icon_eu": {
+              "t": -5.5,
+              "p": 0.0,
+              "w": 4.0
+            },
+            "ecmwf_ifs025": {
+              "t": -9.3,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -8.4,
+              "p": 0.1,
+              "w": 1.6
+            }
+          }
+        },
+        {
+          "time_utc": "2026-12-31T23:00:00Z",
+          "time_local": "2027-01-01T00:00",
+          "lead_hours": 12,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.6,
+          "temp_min_c": -10.7,
+          "temp_max_c": -5.7,
+          "temp_diff_vs_sterzing_c": -5.0,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.4,
+          "wind_gust_kmh": 10.8,
+          "rel_humidity_pct": 72.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1400,
+          "snowline_m": 1150,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.2,
+              "p": 0.0,
+              "w": 4.4
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -6.8,
+              "p": 0.0,
+              "w": 3.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -8.4,
+              "p": 0.0,
+              "w": 6.1
+            },
+            "icon_eu": {
+              "t": -5.7,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "ecmwf_ifs025": {
+              "t": -10.7,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -8.9,
+              "p": 0.1,
+              "w": 1.1
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T00:00:00Z",
+          "time_local": "2027-01-01T01:00",
+          "lead_hours": 13,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.9,
+          "temp_min_c": -11.8,
+          "temp_max_c": -5.9,
+          "temp_diff_vs_sterzing_c": -5.5,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.2,
+          "wind_gust_kmh": 12.6,
+          "rel_humidity_pct": 70.0,
+          "cloud_cover_pct": 70.0,
+          "freezing_level_m": 1370,
+          "snowline_m": 1120,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.5,
+              "p": 0.0,
+              "w": 5.3
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.2,
+              "p": 0.0,
+              "w": 3.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -8.6,
+              "p": 0.0,
+              "w": 7.6
+            },
+            "icon_eu": {
+              "t": -5.9,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "ecmwf_ifs025": {
+              "t": -11.8,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -9.3,
+              "p": 0.1,
+              "w": 1.3
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T01:00:00Z",
+          "time_local": "2027-01-01T02:00",
+          "lead_hours": 14,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.2,
+          "temp_min_c": -12.3,
+          "temp_max_c": -6.2,
+          "temp_diff_vs_sterzing_c": -5.1,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.5,
+          "wind_gust_kmh": 14.0,
+          "rel_humidity_pct": 68.0,
+          "cloud_cover_pct": 55.0,
+          "freezing_level_m": 1360,
+          "snowline_m": 1110,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.8,
+              "p": 0.0,
+              "w": 5.5
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.2,
+              "p": 0.0,
+              "w": 5.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -7.1,
+              "p": 0.0,
+              "w": 7.2
+            },
+            "icon_eu": {
+              "t": -6.2,
+              "p": 0.0,
+              "w": 4.0
+            },
+            "ecmwf_ifs025": {
+              "t": -12.3,
+              "p": 0.1,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -9.7,
+              "p": 0.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T02:00:00Z",
+          "time_local": "2027-01-01T03:00",
+          "lead_hours": 15,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.2,
+          "temp_min_c": -12.5,
+          "temp_max_c": -6.8,
+          "temp_diff_vs_sterzing_c": -5.2,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.5,
+          "wind_gust_kmh": 12.2,
+          "rel_humidity_pct": 66.0,
+          "cloud_cover_pct": 32.0,
+          "freezing_level_m": 1350,
+          "snowline_m": 1100,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.8,
+              "p": 0.0,
+              "w": 3.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.4,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -6.9,
+              "p": 0.0,
+              "w": 8.2
+            },
+            "icon_eu": {
+              "t": -6.8,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "ecmwf_ifs025": {
+              "t": -12.5,
+              "p": 0.1,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -10.2,
+              "p": 0.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T03:00:00Z",
+          "time_local": "2027-01-01T04:00",
+          "lead_hours": 16,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.6,
+          "temp_min_c": -12.7,
+          "temp_max_c": -7.0,
+          "temp_diff_vs_sterzing_c": -5.6,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.3,
+          "wind_gust_kmh": 13.3,
+          "rel_humidity_pct": 67.0,
+          "cloud_cover_pct": 22.0,
+          "freezing_level_m": 1310,
+          "snowline_m": 1060,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -7.1,
+              "p": 0.0,
+              "w": 4.6
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.9,
+              "p": 0.0,
+              "w": 4.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -7.0,
+              "p": 0.0,
+              "w": 7.9
+            },
+            "icon_eu": {
+              "t": -7.3,
+              "p": 0.0,
+              "w": 6.1
+            },
+            "ecmwf_ifs025": {
+              "t": -12.7,
+              "p": 0.1,
+              "w": 3.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -10.5,
+              "p": 0.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T04:00:00Z",
+          "time_local": "2027-01-01T05:00",
+          "lead_hours": 17,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.7,
+          "temp_min_c": -13.4,
+          "temp_max_c": -7.3,
+          "temp_diff_vs_sterzing_c": -4.2,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.6,
+          "wind_gust_kmh": 13.3,
+          "rel_humidity_pct": 66.0,
+          "cloud_cover_pct": 46.0,
+          "freezing_level_m": 1310,
+          "snowline_m": 1060,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -7.5,
+              "p": 0.0,
+              "w": 3.4
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.7,
+              "p": 0.0,
+              "w": 3.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -7.3,
+              "p": 0.0,
+              "w": 11.2
+            },
+            "icon_eu": {
+              "t": -7.6,
+              "p": 0.0,
+              "w": 5.3
+            },
+            "ecmwf_ifs025": {
+              "t": -13.4,
+              "p": 0.0,
+              "w": 2.6
+            },
+            "ecmwf_aifs025_single": {
+              "t": -10.8,
+              "p": 0.0,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T05:00:00Z",
+          "time_local": "2027-01-01T06:00",
+          "lead_hours": 18,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -8.2,
+          "temp_min_c": -14.1,
+          "temp_max_c": -7.6,
+          "temp_diff_vs_sterzing_c": -3.9,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.1,
+          "wind_gust_kmh": 11.9,
+          "rel_humidity_pct": 65.0,
+          "cloud_cover_pct": 21.0,
+          "freezing_level_m": 1260,
+          "snowline_m": 1010,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -7.6,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -8.6,
+              "p": 0.0,
+              "w": 1.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -7.6,
+              "p": 0.0,
+              "w": 8.1
+            },
+            "icon_eu": {
+              "t": -7.9,
+              "p": 0.0,
+              "w": 5.1
+            },
+            "ecmwf_ifs025": {
+              "t": -14.1,
+              "p": 0.0,
+              "w": 2.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -10.9,
+              "p": 0.0,
+              "w": 1.6
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T06:00:00Z",
+          "time_local": "2027-01-01T07:00",
+          "lead_hours": 19,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -8.9,
+          "temp_min_c": -14.4,
+          "temp_max_c": -8.0,
+          "temp_diff_vs_sterzing_c": -4.2,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.1,
+          "wind_gust_kmh": 13.0,
+          "rel_humidity_pct": 60.0,
+          "cloud_cover_pct": 3.0,
+          "freezing_level_m": 1240,
+          "snowline_m": 990,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -8.0,
+              "p": 0.0,
+              "w": 1.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -9.0,
+              "p": 0.0,
+              "w": 11.2
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -8.8,
+              "p": 0.0,
+              "w": 7.6
+            },
+            "icon_eu": {
+              "t": -8.3,
+              "p": 0.0,
+              "w": 5.9
+            },
+            "ecmwf_ifs025": {
+              "t": -14.4,
+              "p": 0.0,
+              "w": 2.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -10.8,
+              "p": 0.0,
+              "w": 1.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T07:00:00Z",
+          "time_local": "2027-01-01T08:00",
+          "lead_hours": 20,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -9.2,
+          "temp_min_c": -14.2,
+          "temp_max_c": -8.3,
+          "temp_diff_vs_sterzing_c": -4.4,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.6,
+          "wind_gust_kmh": 14.4,
+          "rel_humidity_pct": 61.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1250,
+          "snowline_m": 1000,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -8.3,
+              "p": 0.0,
+              "w": 1.6
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -8.7,
+              "p": 0.0,
+              "w": 10.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -9.5,
+              "p": 0.0,
+              "w": 7.2
+            },
+            "icon_eu": {
+              "t": -8.8,
+              "p": 0.0,
+              "w": 6.0
+            },
+            "ecmwf_ifs025": {
+              "t": -14.2,
+              "p": 0.0,
+              "w": 3.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -10.4,
+              "p": 0.0,
+              "w": 2.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T08:00:00Z",
+          "time_local": "2027-01-01T09:00",
+          "lead_hours": 21,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -8.8,
+          "temp_min_c": -13.5,
+          "temp_max_c": -8.4,
+          "temp_diff_vs_sterzing_c": -4.1,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 3.8,
+          "wind_gust_kmh": 14.4,
+          "rel_humidity_pct": 60.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1230,
+          "snowline_m": 980,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -8.7,
+              "p": 0.0,
+              "w": 2.6
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -8.4,
+              "p": 0.0,
+              "w": 10.5
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -8.6,
+              "p": 0.0,
+              "w": 3.4
+            },
+            "icon_eu": {
+              "t": -8.8,
+              "p": 0.0,
+              "w": 5.8
+            },
+            "ecmwf_ifs025": {
+              "t": -13.5,
+              "p": 0.0,
+              "w": 4.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -9.7,
+              "p": 0.0,
+              "w": 3.6
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T09:00:00Z",
+          "time_local": "2027-01-01T10:00",
+          "lead_hours": 22,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -8.6,
+          "temp_min_c": -12.5,
+          "temp_max_c": -6.3,
+          "temp_diff_vs_sterzing_c": -5.9,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.7,
+          "wind_gust_kmh": 16.9,
+          "rel_humidity_pct": 59.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1230,
+          "snowline_m": 980,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -8.6,
+              "p": 0.0,
+              "w": 3.5
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.5,
+              "p": 0.0,
+              "w": 9.2
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -6.3,
+              "p": 0.0,
+              "w": 10.4
+            },
+            "icon_eu": {
+              "t": -8.5,
+              "p": 0.0,
+              "w": 6.1
+            },
+            "ecmwf_ifs025": {
+              "t": -12.5,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -8.8,
+              "p": 0.0,
+              "w": 5.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T10:00:00Z",
+          "time_local": "2027-01-01T11:00",
+          "lead_hours": 23,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.8,
+          "temp_min_c": -10.5,
+          "temp_max_c": -4.1,
+          "temp_diff_vs_sterzing_c": -6.6,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 6.3,
+          "wind_gust_kmh": 21.2,
+          "rel_humidity_pct": 58.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1270,
+          "snowline_m": 1020,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -8.1,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -6.5,
+              "p": 0.0,
+              "w": 9.7
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.1,
+              "p": 0.0,
+              "w": 12.6
+            },
+            "icon_eu": {
+              "t": -7.8,
+              "p": 0.0,
+              "w": 6.2
+            },
+            "ecmwf_ifs025": {
+              "t": -10.5,
+              "p": 0.0,
+              "w": 6.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -7.9,
+              "p": 0.0,
+              "w": 6.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T11:00:00Z",
+          "time_local": "2027-01-01T12:00",
+          "lead_hours": 24,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -7.0,
+          "temp_min_c": -8.2,
+          "temp_max_c": -3.6,
+          "temp_diff_vs_sterzing_c": -6.9,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 7.9,
+          "wind_gust_kmh": 28.8,
+          "rel_humidity_pct": 56.0,
+          "cloud_cover_pct": 0.0,
+          "freezing_level_m": 1330,
+          "snowline_m": 1080,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -8.2,
+              "p": 0.0,
+              "w": 7.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -5.9,
+              "p": 0.0,
+              "w": 11.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.6,
+              "p": 0.0,
+              "w": 12.7
+            },
+            "icon_eu": {
+              "t": -6.9,
+              "p": 0.0,
+              "w": 5.4
+            },
+            "ecmwf_ifs025": {
+              "t": -8.2,
+              "p": 0.0,
+              "w": 7.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -7.1,
+              "p": 0.0,
+              "w": 8.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T12:00:00Z",
+          "time_local": "2027-01-01T13:00",
+          "lead_hours": 25,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.2,
+          "temp_min_c": -7.1,
+          "temp_max_c": -3.4,
+          "temp_diff_vs_sterzing_c": -5.9,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 9.2,
+          "wind_gust_kmh": 33.8,
+          "rel_humidity_pct": 55.0,
+          "cloud_cover_pct": 52.0,
+          "freezing_level_m": 1390,
+          "snowline_m": 1140,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -7.1,
+              "p": 0.0,
+              "w": 8.2
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -5.5,
+              "p": 0.0,
+              "w": 16.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.4,
+              "p": 0.0,
+              "w": 12.2
+            },
+            "icon_eu": {
+              "t": -6.0,
+              "p": 0.0,
+              "w": 5.9
+            },
+            "ecmwf_ifs025": {
+              "t": -6.5,
+              "p": 0.0,
+              "w": 9.5
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.6,
+              "p": 0.0,
+              "w": 9.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T13:00:00Z",
+          "time_local": "2027-01-01T14:00",
+          "lead_hours": 26,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -5.9,
+          "temp_min_c": -6.4,
+          "temp_max_c": -4.0,
+          "temp_diff_vs_sterzing_c": -6.6,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 11.7,
+          "wind_gust_kmh": 34.6,
+          "rel_humidity_pct": 55.0,
+          "cloud_cover_pct": 62.0,
+          "freezing_level_m": 1420,
+          "snowline_m": 1170,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.3,
+              "p": 0.0,
+              "w": 9.6
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -5.6,
+              "p": 0.0,
+              "w": 16.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.0,
+              "p": 0.0,
+              "w": 14.5
+            },
+            "icon_eu": {
+              "t": -5.6,
+              "p": 0.0,
+              "w": 8.4
+            },
+            "ecmwf_ifs025": {
+              "t": -6.3,
+              "p": 0.0,
+              "w": 12.9
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.4,
+              "p": 0.1,
+              "w": 10.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T14:00:00Z",
+          "time_local": "2027-01-01T15:00",
+          "lead_hours": 27,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.1,
+          "temp_min_c": -6.9,
+          "temp_max_c": -4.6,
+          "temp_diff_vs_sterzing_c": -6.8,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 13.7,
+          "wind_gust_kmh": 35.6,
+          "rel_humidity_pct": 60.0,
+          "cloud_cover_pct": 83.0,
+          "freezing_level_m": 1430,
+          "snowline_m": 1180,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 11.2
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 18.4
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.6,
+              "p": 0.0,
+              "w": 15.8
+            },
+            "icon_eu": {
+              "t": -5.3,
+              "p": 0.0,
+              "w": 8.4
+            },
+            "ecmwf_ifs025": {
+              "t": -6.9,
+              "p": 0.0,
+              "w": 16.8
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.4,
+              "p": 0.1,
+              "w": 11.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T15:00:00Z",
+          "time_local": "2027-01-01T16:00",
+          "lead_hours": 28,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.4,
+          "temp_min_c": -7.3,
+          "temp_max_c": -5.0,
+          "temp_diff_vs_sterzing_c": -6.9,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 16.5,
+          "wind_gust_kmh": 43.9,
+          "rel_humidity_pct": 66.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1400,
+          "snowline_m": 1150,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.3,
+              "p": 0.0,
+              "w": 18.0
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -6.6,
+              "p": 0.0,
+              "w": 20.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -5.0,
+              "p": 0.0,
+              "w": 15.0
+            },
+            "icon_eu": {
+              "t": -5.6,
+              "p": 0.0,
+              "w": 9.7
+            },
+            "ecmwf_ifs025": {
+              "t": -7.3,
+              "p": 0.0,
+              "w": 19.9
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.5,
+              "p": 0.1,
+              "w": 13.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T16:00:00Z",
+          "time_local": "2027-01-01T17:00",
+          "lead_hours": 29,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.5,
+          "temp_min_c": -7.2,
+          "temp_max_c": -4.9,
+          "temp_diff_vs_sterzing_c": -6.5,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 18.7,
+          "wind_gust_kmh": 40.7,
+          "rel_humidity_pct": 66.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1380,
+          "snowline_m": 1130,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.4,
+              "p": 0.0,
+              "w": 20.8
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.0,
+              "p": 0.0,
+              "w": 17.4
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.9,
+              "p": 0.0,
+              "w": 20.0
+            },
+            "icon_eu": {
+              "t": -5.7,
+              "p": 0.0,
+              "w": 9.9
+            },
+            "ecmwf_ifs025": {
+              "t": -7.2,
+              "p": 0.2,
+              "w": 21.9
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.6,
+              "p": 0.1,
+              "w": 14.4
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T17:00:00Z",
+          "time_local": "2027-01-01T18:00",
+          "lead_hours": 30,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.7,
+          "temp_min_c": -7.3,
+          "temp_max_c": -5.0,
+          "temp_diff_vs_sterzing_c": -6.8,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 18.4,
+          "wind_gust_kmh": 40.0,
+          "rel_humidity_pct": 73.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1370,
+          "snowline_m": 1120,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.7,
+              "p": 0.0,
+              "w": 23.4
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.3,
+              "p": 0.0,
+              "w": 16.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -5.0,
+              "p": 0.0,
+              "w": 20.2
+            },
+            "icon_eu": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 10.5
+            },
+            "ecmwf_ifs025": {
+              "t": -7.0,
+              "p": 0.2,
+              "w": 23.5
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.7,
+              "p": 0.1,
+              "w": 15.1
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T18:00:00Z",
+          "time_local": "2027-01-01T19:00",
+          "lead_hours": 31,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.7,
+          "temp_min_c": -7.5,
+          "temp_max_c": -4.9,
+          "temp_diff_vs_sterzing_c": -6.8,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 19.9,
+          "wind_gust_kmh": 42.8,
+          "rel_humidity_pct": 76.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1370,
+          "snowline_m": 1120,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.6,
+              "p": 0.0,
+              "w": 22.1
+            },
+            "meteoswiss_icon_ch1": {
+              "t": -7.5,
+              "p": 0.0,
+              "w": 19.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.9,
+              "p": 0.0,
+              "w": 20.2
+            },
+            "icon_eu": {
+              "t": -6.0,
+              "p": 0.0,
+              "w": 10.3
+            },
+            "ecmwf_ifs025": {
+              "t": -6.8,
+              "p": 0.2,
+              "w": 23.7
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.7,
+              "p": 0.1,
+              "w": 15.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T19:00:00Z",
+          "time_local": "2027-01-01T20:00",
+          "lead_hours": 32,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.6,
+          "temp_min_c": -6.8,
+          "temp_max_c": -5.7,
+          "temp_diff_vs_sterzing_c": -6.3,
+          "precip_mm": 0.1,
+          "snowfall_cm": 0.2,
+          "wind_speed_kmh": 20.0,
+          "wind_gust_kmh": 56.1,
+          "rel_humidity_pct": 83.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1360,
+          "snowline_m": 1110,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.8,
+              "p": 0.0,
+              "w": 20.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -5.7,
+              "p": 0.1,
+              "w": 20.0
+            },
+            "icon_eu": {
+              "t": -6.4,
+              "p": 0.1,
+              "w": 9.5
+            },
+            "ecmwf_ifs025": {
+              "t": -6.7,
+              "p": 0.6,
+              "w": 22.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.6,
+              "p": 0.5,
+              "w": 15.1
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T20:00:00Z",
+          "time_local": "2027-01-01T21:00",
+          "lead_hours": 33,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.6,
+          "temp_min_c": -7.1,
+          "temp_max_c": -5.3,
+          "temp_diff_vs_sterzing_c": -6.2,
+          "precip_mm": 0.5,
+          "snowfall_cm": 0.3,
+          "wind_speed_kmh": 14.4,
+          "wind_gust_kmh": 54.1,
+          "rel_humidity_pct": 87.0,
+          "cloud_cover_pct": 99.0,
+          "freezing_level_m": 1340,
+          "snowline_m": 1090,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -7.1,
+              "p": 0.4,
+              "w": 16.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -5.3,
+              "p": 0.6,
+              "w": 13.8
+            },
+            "icon_eu": {
+              "t": -6.7,
+              "p": 0.3,
+              "w": 9.2
+            },
+            "ecmwf_ifs025": {
+              "t": -6.6,
+              "p": 0.6,
+              "w": 19.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.3,
+              "p": 0.5,
+              "w": 14.4
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T21:00:00Z",
+          "time_local": "2027-01-01T22:00",
+          "lead_hours": 34,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.4,
+          "temp_min_c": -6.7,
+          "temp_max_c": -4.8,
+          "temp_diff_vs_sterzing_c": -6.1,
+          "precip_mm": 0.5,
+          "snowfall_cm": 0.3,
+          "wind_speed_kmh": 15.1,
+          "wind_gust_kmh": 46.5,
+          "rel_humidity_pct": 89.0,
+          "cloud_cover_pct": 98.0,
+          "freezing_level_m": 1370,
+          "snowline_m": 1120,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.7,
+              "p": 0.4,
+              "w": 17.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.8,
+              "p": 1.0,
+              "w": 15.1
+            },
+            "icon_eu": {
+              "t": -6.4,
+              "p": 0.4,
+              "w": 9.4
+            },
+            "ecmwf_ifs025": {
+              "t": -6.5,
+              "p": 0.6,
+              "w": 16.8
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.0,
+              "p": 0.5,
+              "w": 13.3
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T22:00:00Z",
+          "time_local": "2027-01-01T23:00",
+          "lead_hours": 35,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.1,
+          "temp_min_c": -6.5,
+          "temp_max_c": -4.3,
+          "temp_diff_vs_sterzing_c": -6.3,
+          "precip_mm": 0.4,
+          "snowfall_cm": 0.2,
+          "wind_speed_kmh": 15.0,
+          "wind_gust_kmh": 49.2,
+          "rel_humidity_pct": 89.0,
+          "cloud_cover_pct": 98.0,
+          "freezing_level_m": 1390,
+          "snowline_m": 1140,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.3,
+              "p": 0.1,
+              "w": 15.8
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.3,
+              "p": 1.2,
+              "w": 18.2
+            },
+            "icon_eu": {
+              "t": -6.1,
+              "p": 0.4,
+              "w": 9.7
+            },
+            "ecmwf_ifs025": {
+              "t": -6.5,
+              "p": 0.1,
+              "w": 15.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -5.7,
+              "p": 0.5,
+              "w": 11.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-01T23:00:00Z",
+          "time_local": "2027-01-02T00:00",
+          "lead_hours": 36,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.0,
+          "temp_min_c": -6.6,
+          "temp_max_c": -3.7,
+          "temp_diff_vs_sterzing_c": -6.6,
+          "precip_mm": 0.4,
+          "snowfall_cm": 0.2,
+          "wind_speed_kmh": 13.0,
+          "wind_gust_kmh": 47.5,
+          "rel_humidity_pct": 89.0,
+          "cloud_cover_pct": 98.0,
+          "freezing_level_m": 1405,
+          "snowline_m": 1155,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.0,
+              "p": 0.0,
+              "w": 13.0
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.7,
+              "p": 1.2,
+              "w": 16.3
+            },
+            "icon_eu": {
+              "t": -6.0,
+              "p": 0.4,
+              "w": 8.6
+            },
+            "ecmwf_ifs025": {
+              "t": -6.6,
+              "p": 0.1,
+              "w": 13.6
+            },
+            "ecmwf_aifs025_single": {
+              "t": -5.5,
+              "p": 0.5,
+              "w": 10.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T00:00:00Z",
+          "time_local": "2027-01-02T01:00",
+          "lead_hours": 37,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -5.8,
+          "temp_min_c": -6.6,
+          "temp_max_c": -3.8,
+          "temp_diff_vs_sterzing_c": -6.0,
+          "precip_mm": 0.4,
+          "snowfall_cm": 0.2,
+          "wind_speed_kmh": 9.4,
+          "wind_gust_kmh": 42.0,
+          "rel_humidity_pct": 88.0,
+          "cloud_cover_pct": 94.0,
+          "freezing_level_m": 1415,
+          "snowline_m": 1165,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -5.8,
+              "p": 0.0,
+              "w": 7.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.8,
+              "p": 2.0,
+              "w": 10.9
+            },
+            "icon_eu": {
+              "t": -6.0,
+              "p": 0.4,
+              "w": 7.3
+            },
+            "ecmwf_ifs025": {
+              "t": -6.6,
+              "p": 0.1,
+              "w": 12.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -5.4,
+              "p": 0.5,
+              "w": 9.4
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T01:00:00Z",
+          "time_local": "2027-01-02T02:00",
+          "lead_hours": 38,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -5.9,
+          "temp_min_c": -6.7,
+          "temp_max_c": -3.6,
+          "temp_diff_vs_sterzing_c": -5.8,
+          "precip_mm": 0.3,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 8.0,
+          "wind_gust_kmh": 29.7,
+          "rel_humidity_pct": 88.0,
+          "cloud_cover_pct": 93.0,
+          "freezing_level_m": 1410,
+          "snowline_m": 1160,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -5.9,
+              "p": 0.0,
+              "w": 4.7
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.6,
+              "p": 1.0,
+              "w": 10.4
+            },
+            "icon_eu": {
+              "t": -5.9,
+              "p": 0.1,
+              "w": 6.2
+            },
+            "ecmwf_ifs025": {
+              "t": -6.7,
+              "p": 0.4,
+              "w": 10.0
+            },
+            "ecmwf_aifs025_single": {
+              "t": -5.5,
+              "p": 0.3,
+              "w": 8.0
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T02:00:00Z",
+          "time_local": "2027-01-02T03:00",
+          "lead_hours": 39,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -5.8,
+          "temp_min_c": -6.8,
+          "temp_max_c": -3.7,
+          "temp_diff_vs_sterzing_c": -5.8,
+          "precip_mm": 0.3,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 6.6,
+          "wind_gust_kmh": 23.6,
+          "rel_humidity_pct": 88.0,
+          "cloud_cover_pct": 91.0,
+          "freezing_level_m": 1395,
+          "snowline_m": 1145,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.3,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.7,
+              "p": 0.5,
+              "w": 8.9
+            },
+            "icon_eu": {
+              "t": -5.8,
+              "p": 0.1,
+              "w": 6.1
+            },
+            "ecmwf_ifs025": {
+              "t": -6.8,
+              "p": 0.4,
+              "w": 8.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": -5.7,
+              "p": 0.3,
+              "w": 6.6
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T03:00:00Z",
+          "time_local": "2027-01-02T04:00",
+          "lead_hours": 40,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.1,
+          "temp_min_c": -6.9,
+          "temp_max_c": -4.1,
+          "temp_diff_vs_sterzing_c": -5.7,
+          "precip_mm": 0.3,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 4.9,
+          "wind_gust_kmh": 18.0,
+          "rel_humidity_pct": 88.0,
+          "cloud_cover_pct": 88.0,
+          "freezing_level_m": 1400,
+          "snowline_m": 1150,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.2,
+              "p": 0.0,
+              "w": 4.4
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.1,
+              "p": 0.3,
+              "w": 3.8
+            },
+            "icon_eu": {
+              "t": -5.8,
+              "p": 0.0,
+              "w": 5.4
+            },
+            "ecmwf_ifs025": {
+              "t": -6.9,
+              "p": 0.4,
+              "w": 7.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.1,
+              "p": 0.3,
+              "w": 4.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T04:00:00Z",
+          "time_local": "2027-01-02T05:00",
+          "lead_hours": 41,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.0,
+          "temp_min_c": -7.0,
+          "temp_max_c": -5.1,
+          "temp_diff_vs_sterzing_c": -5.4,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 5.1,
+          "wind_gust_kmh": 16.0,
+          "rel_humidity_pct": 86.0,
+          "cloud_cover_pct": 88.0,
+          "freezing_level_m": 1405,
+          "snowline_m": 1155,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.0,
+              "p": 0.0,
+              "w": 4.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -5.1,
+              "p": 0.0,
+              "w": 5.6
+            },
+            "icon_eu": {
+              "t": -5.9,
+              "p": 0.0,
+              "w": 5.1
+            },
+            "ecmwf_ifs025": {
+              "t": -7.0,
+              "p": 0.3,
+              "w": 6.4
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.4,
+              "p": 0.3,
+              "w": 3.7
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T05:00:00Z",
+          "time_local": "2027-01-02T06:00",
+          "lead_hours": 42,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.1,
+          "temp_min_c": -7.2,
+          "temp_max_c": -4.9,
+          "temp_diff_vs_sterzing_c": -5.3,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 5.2,
+          "wind_gust_kmh": 14.4,
+          "rel_humidity_pct": 85.0,
+          "cloud_cover_pct": 76.0,
+          "freezing_level_m": 1395,
+          "snowline_m": 1145,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 4.2
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.9,
+              "p": 0.0,
+              "w": 6.4
+            },
+            "icon_eu": {
+              "t": -6.0,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "ecmwf_ifs025": {
+              "t": -7.2,
+              "p": 0.3,
+              "w": 6.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.7,
+              "p": 0.3,
+              "w": 2.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T06:00:00Z",
+          "time_local": "2027-01-02T07:00",
+          "lead_hours": 43,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.3,
+          "temp_min_c": -7.2,
+          "temp_max_c": -4.7,
+          "temp_diff_vs_sterzing_c": -5.5,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.1,
+          "wind_speed_kmh": 5.2,
+          "wind_gust_kmh": 16.6,
+          "rel_humidity_pct": 85.0,
+          "cloud_cover_pct": 91.0,
+          "freezing_level_m": 1395,
+          "snowline_m": 1145,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 2.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.7,
+              "p": 0.0,
+              "w": 12.2
+            },
+            "icon_eu": {
+              "t": -6.3,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "ecmwf_ifs025": {
+              "t": -7.2,
+              "p": 0.3,
+              "w": 6.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.9,
+              "p": 0.3,
+              "w": 1.9
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T07:00:00Z",
+          "time_local": "2027-01-02T08:00",
+          "lead_hours": 44,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.3,
+          "temp_min_c": -6.9,
+          "temp_max_c": -4.5,
+          "temp_diff_vs_sterzing_c": -5.6,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.6,
+          "wind_gust_kmh": 16.9,
+          "rel_humidity_pct": 85.0,
+          "cloud_cover_pct": 92.0,
+          "freezing_level_m": 1385,
+          "snowline_m": 1135,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 2.9
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.5,
+              "p": 0.0,
+              "w": 9.9
+            },
+            "icon_eu": {
+              "t": -6.3,
+              "p": 0.0,
+              "w": 5.6
+            },
+            "ecmwf_ifs025": {
+              "t": -6.9,
+              "p": 0.3,
+              "w": 6.2
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.8,
+              "p": 0.1,
+              "w": 1.8
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T08:00:00Z",
+          "time_local": "2027-01-02T09:00",
+          "lead_hours": 45,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -6.3,
+          "temp_min_c": -6.7,
+          "temp_max_c": -4.3,
+          "temp_diff_vs_sterzing_c": -5.2,
+          "precip_mm": 0.1,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 6.0,
+          "wind_gust_kmh": 18.1,
+          "rel_humidity_pct": 86.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1380,
+          "snowline_m": 1130,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.6,
+              "p": 0.0,
+              "w": 3.1
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -4.3,
+              "p": 0.1,
+              "w": 8.0
+            },
+            "icon_eu": {
+              "t": -6.1,
+              "p": 0.0,
+              "w": 6.0
+            },
+            "ecmwf_ifs025": {
+              "t": -6.3,
+              "p": 0.3,
+              "w": 6.3
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.7,
+              "p": 0.1,
+              "w": 1.6
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T09:00:00Z",
+          "time_local": "2027-01-02T10:00",
+          "lead_hours": 46,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -5.7,
+          "temp_min_c": -6.5,
+          "temp_max_c": -3.5,
+          "temp_diff_vs_sterzing_c": -5.3,
+          "precip_mm": 0.0,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 5.0,
+          "wind_gust_kmh": 14.9,
+          "rel_humidity_pct": 82.0,
+          "cloud_cover_pct": 100.0,
+          "freezing_level_m": 1405,
+          "snowline_m": 1155,
+          "above_snowline": true,
+          "models": {
+            "icon_d2": {
+              "t": -6.4,
+              "p": 0.0,
+              "w": 4.6
+            },
+            "meteofrance_arome_france_hd": {
+              "t": -3.5,
+              "p": 0.0,
+              "w": 5.2
+            },
+            "icon_eu": {
+              "t": -5.5,
+              "p": 0.0,
+              "w": 5.0
+            },
+            "ecmwf_ifs025": {
+              "t": -5.7,
+              "p": 0.3,
+              "w": 6.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.5,
+              "p": 0.1,
+              "w": 1.5
+            }
+          }
+        },
+        {
+          "time_utc": "2027-01-02T10:00:00Z",
+          "time_local": "2027-01-02T11:00",
+          "lead_hours": 47,
+          "source_mode": "raw_multi_model_proxy",
+          "temp_c": -5.0,
+          "temp_min_c": -6.2,
+          "temp_max_c": -4.8,
+          "temp_diff_vs_sterzing_c": -5.1,
+          "precip_mm": 0.1,
+          "snowfall_cm": 0.0,
+          "wind_speed_kmh": 4.0,
+          "wind_gust_kmh": 17.3,
+          "rel_humidity_pct": 80.0,
+          "cloud_cover_pct": 99.0,
+          "freezing_level_m": 1460,
+          "snowline_m": 1210,
+          "above_snowline": true,
+          "models": {
+            "icon_eu": {
+              "t": -5.0,
+              "p": 0.0,
+              "w": 4.0
+            },
+            "ecmwf_ifs025": {
+              "t": -4.8,
+              "p": 0.1,
+              "w": 5.1
+            },
+            "ecmwf_aifs025_single": {
+              "t": -6.2,
+              "p": 0.1,
+              "w": 1.9
+            }
+          }
+        }
+      ],
+      "daily_7d": [
+        {
+          "date": "2026-12-31",
+          "mode": "raw_multi_model_proxy",
+          "hours_count": 12,
+          "temp_min_c": -7.1,
+          "temp_max_c": -1.9,
+          "spread_min_c": -9.3,
+          "spread_max_c": -0.4,
+          "precip_sum_mm": 6.4,
+          "snowfall_sum_cm": 4.8,
+          "wind_max_kmh": 9.2,
+          "gust_max_kmh": 32.8,
+          "cloud_avg_pct": 80.0,
+          "snowline_min_m": 1170,
+          "snowline_max_m": 1440
+        },
+        {
+          "date": "2027-01-01",
+          "mode": "raw_multi_model_proxy",
+          "hours_count": 24,
+          "temp_min_c": -9.2,
+          "temp_max_c": -5.9,
+          "spread_min_c": -14.4,
+          "spread_max_c": -3.4,
+          "precip_sum_mm": 1.5,
+          "snowfall_sum_cm": 1.0,
+          "wind_max_kmh": 20.0,
+          "gust_max_kmh": 56.1,
+          "cloud_avg_pct": 52.0,
+          "snowline_min_m": 980,
+          "snowline_max_m": 1180
+        },
+        {
+          "date": "2027-01-02",
+          "mode": "raw_multi_model_proxy",
+          "hours_count": 24,
+          "temp_min_c": -7.9,
+          "temp_max_c": -4.3,
+          "spread_min_c": -9.0,
+          "spread_max_c": -3.3,
+          "precip_sum_mm": 3.5,
+          "snowfall_sum_cm": 2.0,
+          "wind_max_kmh": 13.0,
+          "gust_max_kmh": 47.5,
+          "cloud_avg_pct": 95.0,
+          "snowline_min_m": 1010,
+          "snowline_max_m": 1260
+        },
+        {
+          "date": "2027-01-03",
+          "mode": "raw_multi_model_proxy",
+          "hours_count": 24,
+          "temp_min_c": -10.8,
+          "temp_max_c": -8.1,
+          "spread_min_c": -11.0,
+          "spread_max_c": -8.1,
+          "precip_sum_mm": 3.6,
+          "snowfall_sum_cm": 2.4,
+          "wind_max_kmh": 10.6,
+          "gust_max_kmh": 43.8,
+          "cloud_avg_pct": 99.0,
+          "snowline_min_m": 810,
+          "snowline_max_m": 1000
+        },
+        {
+          "date": "2027-01-04",
+          "mode": "raw_multi_model_proxy",
+          "hours_count": 24,
+          "temp_min_c": -11.9,
+          "temp_max_c": -10.5,
+          "spread_min_c": -12.9,
+          "spread_max_c": -8.7,
+          "precip_sum_mm": 3.2,
+          "snowfall_sum_cm": 1.7,
+          "wind_max_kmh": 13.7,
+          "gust_max_kmh": 38.2,
+          "cloud_avg_pct": 94.0,
+          "snowline_min_m": 800,
+          "snowline_max_m": 950
+        },
+        {
+          "date": "2027-01-05",
+          "mode": "raw_multi_model_proxy",
+          "hours_count": 24,
+          "temp_min_c": -14.6,
+          "temp_max_c": -8.9,
+          "spread_min_c": -16.5,
+          "spread_max_c": -8.3,
+          "precip_sum_mm": 0.6,
+          "snowfall_sum_cm": 0.0,
+          "wind_max_kmh": 11.4,
+          "gust_max_kmh": 33.5,
+          "cloud_avg_pct": 66.0,
+          "snowline_min_m": 840,
+          "snowline_max_m": 939
+        },
+        {
+          "date": "2027-01-06",
+          "mode": "raw_multi_model_proxy",
+          "hours_count": 24,
+          "temp_min_c": -13.0,
+          "temp_max_c": -5.3,
+          "spread_min_c": -17.4,
+          "spread_max_c": -3.5,
+          "precip_sum_mm": 6.8,
+          "snowfall_sum_cm": 4.2,
+          "wind_max_kmh": 6.9,
+          "gust_max_kmh": 43.2,
+          "cloud_avg_pct": 67.0,
+          "snowline_min_m": 939,
+          "snowline_max_m": 939
+        }
+      ]
+    }
+  }
+}
