@@ -90,6 +90,42 @@
       "notes": "Standardmäßig deaktiviert. Später nur optional als Zusatz-Feature für Inversion/Kaltluftabfluss, niemals als Zielwert für Sterzing."
     }
   ],
+  "models": {
+    "provider": "open_meteo",
+    "forecast_days": 7,
+    "list": [
+      {
+        "id": "icon_d2",
+        "label": "ICON-D2 (2.2 km)",
+        "horizon_hours": 48
+      },
+      {
+        "id": "meteoswiss_icon_ch1",
+        "label": "ICON-CH1 (1 km)",
+        "horizon_hours": 33
+      },
+      {
+        "id": "meteofrance_arome_france_hd",
+        "label": "AROME HD (1.5 km)",
+        "horizon_hours": 48
+      },
+      {
+        "id": "icon_eu",
+        "label": "ICON-EU (7 km)",
+        "horizon_hours": 120
+      },
+      {
+        "id": "ecmwf_ifs025",
+        "label": "ECMWF IFS",
+        "horizon_hours": 168
+      },
+      {
+        "id": "ecmwf_aifs025_single",
+        "label": "ECMWF AIFS (AI)",
+        "horizon_hours": 168
+      }
+    ]
+  },
   "storage": {
     "sqlite_path": "data/weather_archive.sqlite",
     "forecast_output_path": "docs/data/forecast.json",
