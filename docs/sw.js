@@ -1,4 +1,4 @@
-const CACHE_NAME = "sterzing-wetter-v1";
+const CACHE_NAME = "sterzing-wetter-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
