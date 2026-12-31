@@ -4,79 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1d6fa5">
+  <meta name="theme-color" content="#1F5C4B">
   <meta name="description" content="ML-korrigierte Wettervorhersage für Sterzing (37100MS, 939 m) und unkorrigierter Multi-Modell-Höhenvergleich für Rosskopf (1.860 m).">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Sterzing Wetter">
-  <title>Sterzing &amp; Rosskopf Wetter</title>
+  <title>Sterzing &amp; Rosskopf &ndash; Wetterbericht</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-light: #f2f5f9;
-      --bg-dark: #0e1621;
-      --surface-light: #ffffff;
-      --surface-dark: #162231;
-      --surface-alt-light: #eaf0f6;
-      --surface-alt-dark: #1e2e42;
-      --text-light: #16202c;
-      --text-dark: #ecf2f8;
-      --muted-light: #4e5d6e;
-      --muted-dark: #9fb0c3;
-      --border-light: #d6e0eb;
-      --border-dark: #2a3c52;
-      --accent-light: #176294;
-      --accent-dark: #5eb8f2;
-      --accent-text-light: #ffffff;
-      --accent-text-dark: #091d2d;
-      --ok-bg-light: #e4f5eb;
-      --ok-bg-dark: #123322;
-      --ok-text-light: #136336;
-      --ok-text-dark: #7de2a9;
-      --warn-bg-light: #fff4e0;
-      --warn-bg-dark: #382810;
-      --warn-border-light: #d98d1a;
-      --warn-border-dark: #e0a03a;
-      --warn-text-light: #6e4200;
-      --warn-text-dark: #f7cf86;
-      --danger-bg-light: #fdecea;
-      --danger-bg-dark: #3c1718;
-      --danger-border-light: #c93b2f;
-      --danger-border-dark: #ef6a5e;
-      --danger-text-light: #7c1f17;
-      --danger-text-dark: #ffb2ab;
-      --rain-light: #2589bd;
-      --rain-dark: #5bc0f8;
-      --band-light: rgba(23, 98, 148, 0.16);
-      --band-dark: rgba(94, 184, 242, 0.22);
-      --snow-light: #0f766e;
-      --snow-dark: #5eead4;
+      /* 60-30-10 Editorial Palette: Warm Paper / Anthracite / Alpine Fir Green */
+      --bg-light: #F7F6F2;
+      --bg-dark: #151514;
+      --band-bg-light: #EFECE4;
+      --band-bg-dark: #1C1C1A;
+      --text-light: #1A1A18;
+      --text-dark: #ECEAE3;
+      --muted-light: #57554F;
+      --muted-dark: #A09D94;
+      --rule-light: #D6D1C4;
+      --rule-dark: #2C2C29;
+      --accent-light: #1F5C4B;
+      --accent-dark: #68B89E;
+      --accent-text-light: #F7F6F2;
+      --accent-text-dark: #10201A;
+      --accent-soft-light: rgba(31, 92, 75, 0.12);
+      --accent-soft-dark: rgba(104, 184, 158, 0.16);
+
+      --warn-bg-light: #F2EBDD;
+      --warn-bg-dark: #262015;
+      --warn-border-light: #9E6B24;
+      --warn-border-dark: #C48F3F;
+      --warn-text-light: #5A3A0D;
+      --warn-text-dark: #E8C891;
+
+      --danger-bg-light: #F4E6E4;
+      --danger-bg-dark: #2A1918;
+      --danger-border-light: #9C3227;
+      --danger-border-dark: #D16B60;
+      --danger-text-light: #691D15;
+      --danger-text-dark: #F0B4AE;
+
+      --night-light: rgba(26, 26, 24, 0.045);
+      --night-dark: rgba(236, 234, 227, 0.045);
+      --spread-light: rgba(26, 26, 24, 0.085);
+      --spread-dark: rgba(236, 234, 227, 0.11);
+      --precip-light: #7B8A8D;
+      --precip-dark: #7B9096;
 
       --bg: var(--bg-light);
-      --surface: var(--surface-light);
-      --surface-alt: var(--surface-alt-light);
+      --band-bg: var(--band-bg-light);
       --text: var(--text-light);
       --muted: var(--muted-light);
-      --border: var(--border-light);
+      --rule: var(--rule-light);
       --accent: var(--accent-light);
       --accent-text: var(--accent-text-light);
-      --ok-bg: var(--ok-bg-light);
-      --ok-text: var(--ok-text-light);
+      --accent-soft: var(--accent-soft-light);
       --warn-bg: var(--warn-bg-light);
       --warn-border: var(--warn-border-light);
       --warn-text: var(--warn-text-light);
       --danger-bg: var(--danger-bg-light);
       --danger-border: var(--danger-border-light);
       --danger-text: var(--danger-text-light);
-      --rain: var(--rain-light);
-      --band: var(--band-light);
-      --snow: var(--snow-light);
+      --night: var(--night-light);
+      --spread: var(--spread-light);
+      --precip: var(--precip-light);
+
+      --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --font-body: "Source Sans 3", Optima, Candara, "Trebuchet MS", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
 
       --target-size: 24px;
-      --radius: 14px;
-      --radius-sm: 9px;
+      --radius: 3px;
+      --page-max: 72rem;
+      --page-pad: clamp(1.1rem, 3.5vw, 2.5rem);
 
       color-scheme: light dark;
       accent-color: var(--accent);
@@ -85,48 +91,44 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: var(--bg-dark);
-        --surface: var(--surface-dark);
-        --surface-alt: var(--surface-alt-dark);
+        --band-bg: var(--band-bg-dark);
         --text: var(--text-dark);
         --muted: var(--muted-dark);
-        --border: var(--border-dark);
+        --rule: var(--rule-dark);
         --accent: var(--accent-dark);
         --accent-text: var(--accent-text-dark);
-        --ok-bg: var(--ok-bg-dark);
-        --ok-text: var(--ok-text-dark);
+        --accent-soft: var(--accent-soft-dark);
         --warn-bg: var(--warn-bg-dark);
         --warn-border: var(--warn-border-dark);
         --warn-text: var(--warn-text-dark);
         --danger-bg: var(--danger-bg-dark);
         --danger-border: var(--danger-border-dark);
         --danger-text: var(--danger-text-dark);
-        --rain: var(--rain-dark);
-        --band: var(--band-dark);
-        --snow: var(--snow-dark);
+        --night: var(--night-dark);
+        --spread: var(--spread-dark);
+        --precip: var(--precip-dark);
       }
     }
 
     @supports (color: light-dark(white, black)) {
       :root {
         --bg: light-dark(var(--bg-light), var(--bg-dark));
-        --surface: light-dark(var(--surface-light), var(--surface-dark));
-        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --band-bg: light-dark(var(--band-bg-light), var(--band-bg-dark));
         --text: light-dark(var(--text-light), var(--text-dark));
         --muted: light-dark(var(--muted-light), var(--muted-dark));
-        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule: light-dark(var(--rule-light), var(--rule-dark));
         --accent: light-dark(var(--accent-light), var(--accent-dark));
         --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
-        --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
-        --ok-text: light-dark(var(--ok-text-light), var(--ok-text-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
         --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
         --warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
         --warn-text: light-dark(var(--warn-text-light), var(--warn-text-dark));
         --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
         --danger-border: light-dark(var(--danger-border-light), var(--danger-border-dark));
         --danger-text: light-dark(var(--danger-text-light), var(--danger-text-dark));
-        --rain: light-dark(var(--rain-light), var(--rain-dark));
-        --band: light-dark(var(--band-light), var(--band-dark));
-        --snow: light-dark(var(--snow-light), var(--snow-dark));
+        --night: light-dark(var(--night-light), var(--night-dark));
+        --spread: light-dark(var(--spread-light), var(--spread-dark));
+        --precip: light-dark(var(--precip-light), var(--precip-dark));
       }
     }
 
@@ -142,15 +144,14 @@
 
     body {
       margin: 0;
-      padding:
-        max(0.9rem, env(safe-area-inset-top, 0px))
-        max(0.9rem, env(safe-area-inset-right, 0px))
-        max(2rem, env(safe-area-inset-bottom, 0px))
-        max(0.9rem, env(safe-area-inset-left, 0px));
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-block-start: max(0.75rem, env(safe-area-inset-top, 0px));
+      padding-block-end: max(2.5rem, env(safe-area-inset-bottom, 0px));
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      text-align: start;
       overflow-wrap: break-word;
     }
 
@@ -158,17 +159,45 @@
       overflow-wrap: anywhere;
     }
 
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size-adjust: from-font;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @supports not (font-size-adjust: from-font) {
+      code, .mono {
+        font-size: 0.9em;
+      }
+    }
+
     h1, h2, h3 {
       margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text);
       text-wrap: balance;
-      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 1.45rem + 3.1vw, 3.6rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+    }
+
+    h2 {
+      font-size: clamp(1.32rem, 1.1rem + 0.9vw, 1.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
     }
 
     p, li {
+      margin: 0;
+      max-inline-size: 65ch;
       text-wrap: pretty;
     }
 
-    img, svg {
+    svg {
       max-inline-size: 100%;
     }
 
@@ -179,126 +208,167 @@
       cursor: pointer;
     }
 
-    .app-shell {
-      max-inline-size: 1040px;
+    .container {
+      inline-size: 100%;
+      max-inline-size: var(--page-max);
       margin-inline: auto;
+      padding-inline:
+        max(var(--page-pad), env(safe-area-inset-left, 0px))
+        max(var(--page-pad), env(safe-area-inset-right, 0px));
     }
 
-    /* Header */
-    .app-header {
+    /* Full-bleed tonal bands for visual rhythm without card boxes */
+    .band {
+      padding-block: clamp(2.2rem, 4.5vw, 3.5rem);
+      border-block-end: 1px solid var(--rule);
+    }
+
+    .band-tinted {
+      background: var(--band-bg);
+    }
+
+    .band-last {
+      border-block-end: 0;
+    }
+
+    /* Masthead (Alpine Broadsheet Style) */
+    .masthead-wrap {
+      padding-block-start: 0.75rem;
+    }
+
+    .masthead-rail {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1rem;
-      margin-block-end: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      min-inline-size: 0;
-    }
-
-    .brand-icon {
-      inline-size: 42px;
-      block-size: 42px;
-      border-radius: 10px;
-      flex: none;
-    }
-
-    .brand h1 {
-      font-size: clamp(1.25rem, 3.2vw, 1.7rem);
-    }
-
-    .meta-line {
-      margin: 0.15rem 0 0;
+      gap: 0.6rem 1.25rem;
+      padding-block: 0.55rem;
+      border-block-start: 2px solid var(--text);
+      border-block-end: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size-adjust: from-font;
     }
 
-    .header-actions {
+    @supports not (font-size-adjust: from-font) {
+      .masthead-rail {
+        font-size: 0.72rem;
+      }
+    }
+
+    .rail-left,
+    .rail-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.5rem 0.9rem;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      border: 1px solid transparent;
+    .masthead-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-block: clamp(1.4rem, 3vw, 2.2rem) clamp(1.1rem, 2vw, 1.5rem);
     }
 
-    .pill-beta {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: var(--warn-border);
-    }
-
-    .pill-live {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: currentColor;
-    }
-
-    .pill-fallback {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border-color: var(--danger-border);
-    }
-
-    .pill-proxy {
-      background: var(--surface-alt);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .pill-offline {
-      background: var(--surface-alt);
-      color: var(--warn-text);
-      border-color: var(--warn-border);
+    .masthead-deck {
+      margin-block-start: 0.5rem;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.2rem);
+      color: var(--muted);
+      line-height: 1.4;
+      max-inline-size: 56ch;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
-      padding: 0.4rem 0.8rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--text);
+      background: transparent;
       color: var(--text);
+      font-family: var(--font-body);
       font-size: 0.88rem;
       font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .btn:hover {
-      background: var(--surface-alt);
+      background: var(--band-bg);
+    }
+
+    .btn-ghost-sm {
+      padding: 0.25rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      border-color: var(--rule);
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-ghost-sm:hover {
+      border-color: var(--text);
     }
 
     .btn:focus-visible,
     [role="tab"]:focus-visible,
-    .table-wrapper:focus-visible {
+    .table-wrapper:focus-visible,
+    .scrubber-hit:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
-    /* Tabs */
+    /* Crisp rectangular editorial tags (no pill rounding) */
+    .status-tag {
+      display: inline-block;
+      padding: 0.14rem 0.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .status-tag-warn {
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+      background: var(--warn-bg);
+    }
+
+    .status-tag-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .status-tag-danger {
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+      background: var(--danger-bg);
+    }
+
+    /* Accessible Tablist */
+    .tablist-band {
+      border-block-start: 1px solid var(--rule);
+      border-block-end: 1px solid var(--rule);
+    }
+
     .tablist {
       display: flex;
-      gap: 0.25rem;
+      gap: 2.25rem;
       overflow-x: auto;
-      border-block-end: 1px solid var(--border);
-      margin-block-end: 1rem;
       scroll-snap-type: inline proximity;
     }
 
@@ -310,7 +380,7 @@
       align-items: flex-start;
       justify-content: center;
       gap: 0.08rem;
-      padding: 0.65rem 1rem 0.75rem;
+      padding: 0.9rem 0.1rem 1rem;
       border: 0;
       background: transparent;
       color: var(--muted);
@@ -319,155 +389,301 @@
     }
 
     [role="tab"] .tab-title {
-      font-size: 0.96rem;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
       font-weight: 700;
       line-height: 1.2;
+      letter-spacing: -0.015em;
     }
 
     [role="tab"] .tab-sub {
-      font-size: 0.76rem;
-      opacity: 0.9;
-      line-height: 1.2;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.3;
     }
 
-    [role="tab"]:hover {
+    [role="tab"]:hover .tab-title {
       color: var(--text);
-      background: var(--surface-alt);
-      border-start-start-radius: 8px;
-      border-start-end-radius: 8px;
     }
 
-    [role="tab"][aria-selected="true"] {
+    [role="tab"][aria-selected="true"] .tab-title {
       color: var(--accent);
     }
 
     [role="tab"][aria-selected="true"]::after {
       content: "";
       position: absolute;
-      inset: auto 0 0;
+      inset: auto 0 -1px;
       border-block-end: 3px solid var(--accent);
     }
 
-    /* Panels: styling strictly on inner wrapper per tabs guidance */
-    .panel-inner {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    /* Notice / Transparency strip */
+    .notice-bar {
+      padding: 0.95rem 1.2rem;
+      margin-block-end: 2rem;
       border-radius: var(--radius);
-      padding: 1rem 1.1rem;
-      min-inline-size: 0;
+      border-inline-start: 3px solid var(--rule);
+      background: var(--band-bg);
     }
 
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 0.75rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .card h2 {
-      font-size: 1.08rem;
-    }
-
-    .card-sub {
-      margin: 0.15rem 0 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    /* Alerts & Banners */
-    .banner {
-      border-radius: var(--radius);
-      padding: 0.85rem 1rem;
-      border: 1px solid var(--border);
-      border-inline-start-width: 5px;
-      font-size: 0.92rem;
-    }
-
-    .banner-warn {
+    .notice-warn {
+      border-inline-start-color: var(--warn-border);
       background: var(--warn-bg);
-      border-color: var(--warn-border);
       color: var(--warn-text);
     }
 
-    .banner-danger {
+    .notice-danger {
+      border-inline-start-color: var(--danger-border);
       background: var(--danger-bg);
-      border-color: var(--danger-border);
       color: var(--danger-text);
     }
 
-    .banner-ok {
-      background: var(--ok-bg);
-      border-color: var(--ok-text);
-      color: var(--ok-text);
+    .notice-accent {
+      border-inline-start-color: var(--accent);
     }
 
-    .banner-title {
-      font-weight: 700;
+    .notice-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.92rem;
       margin-block-end: 0.25rem;
     }
 
-    .banner p {
+    .notice-bar p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      max-inline-size: 72ch;
+    }
+
+    /* Asymmetric Lead Split: 52 / 48 with live elevation cross-section */
+    .lead-container {
+      container: lead / inline-size;
+    }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem 3rem;
+      align-items: start;
+    }
+
+    @container lead (inline-size > 50rem) {
+      .lead-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      }
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-block-end: 0.55rem;
+    }
+
+    .hero-temp-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 1.25rem;
+      margin-block-end: 0.85rem;
+    }
+
+    .hero-temp {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 2.5rem + 4.4vw, 5.5rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-unit-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .hero-dispatch {
+      font-family: var(--font-display);
+      font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.22rem);
+      line-height: 1.5;
+      color: var(--text);
+      max-inline-size: 52ch;
+      margin-block-end: 1.5rem;
+    }
+
+    /* Hairline telemetry ledger */
+    .telemetry-grid {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.75rem;
+      border-block-start: 1px solid var(--text);
+    }
+
+    .telemetry-row {
+      padding-block: 0.75rem;
+      border-block-end: 1px solid var(--rule);
+      min-inline-size: 0;
+    }
+
+    .telemetry-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      margin-block-end: 0.15rem;
+    }
+
+    .telemetry-row dd {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .telemetry-sub {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-block-start: 0.1rem;
+    }
+
+    /* Topographic Elevation Profile Panel */
+    .elevation-figure {
       margin: 0;
     }
 
-    /* Container-query KPI grid */
-    .kpi-container {
-      container: kpis / inline-size;
+    .elevation-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--rule);
+      margin-block-end: 0.65rem;
     }
 
-    .kpi-grid {
+    .elevation-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+    }
+
+    .elevation-scale {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .elevation-svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      border-radius: var(--radius);
+      background: var(--band-bg);
+    }
+
+    .elevation-caption {
+      margin-block-start: 0.55rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--muted);
+      max-inline-size: 54ch;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      margin-block-end: 1.5rem;
+    }
+
+    .section-lead {
+      margin-block-start: 0.35rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-inline-size: 62ch;
+    }
+
+    /* 48h Infographic Summary + Interactive Scrubber Readout */
+    .chart-meta-bar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
+      gap: 0.9rem 1.75rem;
+      padding-block: 0.95rem;
+      border-block-start: 1px solid var(--text);
+      border-block-end: 1px solid var(--rule);
+      margin-block-end: 0.9rem;
     }
 
-    @container kpis (inline-size > 38rem) {
-      .kpi-grid {
+    @media (min-width: 44rem) {
+      .chart-meta-bar {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
-    .kpi {
-      background: var(--surface-alt);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.8rem;
-      min-inline-size: 0;
-    }
-
-    .kpi-label {
-      font-size: 0.76rem;
+    .meta-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
       color: var(--muted);
-      margin-block-end: 0.2rem;
+      letter-spacing: 0.03em;
     }
 
-    .kpi-value {
-      font-size: 1.25rem;
-      font-weight: 800;
-      line-height: 1.15;
+    .meta-stat-val {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      margin-block-start: 0.1rem;
     }
 
-    .kpi-detail {
-      font-size: 0.76rem;
+    .meta-stat-sub {
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-block-start: 0.2rem;
     }
 
-    .kpi-snow {
-      color: var(--snow);
+    .scrub-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1.5rem;
+      padding-block: 0.55rem;
+      margin-block-end: 0.4rem;
+      font-size: 0.88rem;
+      border-block-end: 1px solid var(--rule);
+      min-block-size: 2.3rem;
     }
 
-    /* Chart */
+    .scrub-time {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .scrub-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
     .chart-box {
       inline-size: 100%;
       overflow-x: auto;
@@ -476,45 +692,223 @@
     .chart-svg {
       display: block;
       inline-size: 100%;
-      min-inline-size: 520px;
+      min-inline-size: 580px;
       block-size: auto;
+      cursor: crosshair;
+      touch-action: pan-x;
     }
 
     .chart-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      font-size: 0.8rem;
+      gap: 0.45rem 1.4rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-block-start: 0.5rem;
+      margin-block-start: 0.7rem;
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
 
     .swatch {
       display: inline-block;
-      inline-size: 14px;
-      block-size: 4px;
-      border-radius: 2px;
+      inline-size: 16px;
+      block-size: 3px;
     }
 
     .swatch-band {
       block-size: 10px;
-      background: var(--band);
-      border: 1px solid var(--accent);
+      background: var(--spread);
+      border-block: 1px solid var(--rule);
     }
 
-    /* Responsive sticky tables */
+    /* 6-Model Spread Strip (horizontal temperature dot plot) */
+    .spread-strip {
+      margin-block-start: 1.5rem;
+      padding-block-start: 1.1rem;
+      border-block-start: 1px solid var(--rule);
+    }
+
+    .spread-strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      margin-block-end: 0.4rem;
+    }
+
+    .spread-strip-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .spread-strip-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .spread-svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    /* 7-Day Editorial Forecast Ledger with inline temperature range bars */
+    .ledger {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-block-start: 1px solid var(--text);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem 1.25rem;
+      padding-block: 1rem;
+      border-block-end: 1px solid var(--rule);
+      align-items: center;
+    }
+
+    @media (min-width: 52rem) {
+      .ledger-row {
+        grid-template-columns: 11.5rem 4rem minmax(10rem, 1.35fr) 4rem minmax(13rem, 1.1fr);
+      }
+    }
+
+    .ledger-day {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .ledger-date {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.06rem;
+      line-height: 1.2;
+    }
+
+    .ledger-mode {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .ledger-mode-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .ledger-num {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-num-min {
+      color: var(--muted);
+    }
+
+    .ledger-mobile-temps {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 52rem) {
+      .ledger-mobile-temps {
+        display: contents;
+      }
+    }
+
+    .range-track {
+      position: relative;
+      inline-size: 100%;
+      block-size: 18px;
+      flex: 1 1 auto;
+    }
+
+    .range-axis {
+      position: absolute;
+      inset: 50% 0 auto;
+      block-size: 1px;
+      background: var(--rule);
+      transform: translateY(-50%);
+    }
+
+    .range-zero {
+      position: absolute;
+      inset-block: 1px;
+      inline-size: 1px;
+      border-inline-start: 1px dashed var(--muted);
+      opacity: 0.65;
+    }
+
+    .range-whisker {
+      position: absolute;
+      inset-block-start: 50%;
+      block-size: 2px;
+      background: var(--muted);
+      opacity: 0.45;
+      transform: translateY(-50%);
+    }
+
+    .range-bar {
+      position: absolute;
+      inset-block-start: 50%;
+      block-size: 8px;
+      border-radius: 2px;
+      background: var(--text);
+      transform: translateY(-50%);
+    }
+
+    .range-bar-accent {
+      background: var(--accent);
+    }
+
+    .ledger-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Asymmetric 40/60 Split */
+    .split-40-60 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem 3rem;
+      align-items: start;
+    }
+
+    @media (min-width: 50rem) {
+      .split-40-60 {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      }
+    }
+
+    /* Responsive Sticky Table */
     .table-wrapper {
       overflow: auto;
       max-inline-size: 100%;
-      max-block-size: min(480px, 68vh);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      max-block-size: min(460px, 65vh);
+      border-block-start: 1px solid var(--text);
+      border-block-end: 1px solid var(--rule);
       container-type: inline-size;
     }
 
@@ -522,13 +916,14 @@
       inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
     th, td {
-      padding: 0.5rem 0.65rem;
-      border-block-end: 1px solid var(--border);
+      padding: 0.58rem 0.72rem;
+      border-block-end: 1px solid var(--rule);
       text-align: end;
     }
 
@@ -536,35 +931,52 @@
       position: sticky;
       inset-block-start: 0;
       z-index: 2;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.78rem;
+      background: var(--bg);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.73rem;
+      letter-spacing: 0.02em;
+      border-block-end: 1px solid var(--rule);
+    }
+
+    .band-tinted thead th,
+    .band-tinted tbody th {
+      background: var(--band-bg);
     }
 
     th:first-child,
     td:first-child {
       text-align: start;
+      padding-inline-start: 0;
+    }
+
+    th:last-child,
+    td:last-child {
+      padding-inline-end: 0;
     }
 
     tbody th {
       position: sticky;
       inset-inline-start: 0;
       z-index: 1;
-      background: var(--surface);
+      background: var(--bg);
       font-weight: 600;
-      border-inline-end: 1px solid var(--border);
     }
 
     thead th:first-child {
       z-index: 3;
       inset-inline-start: 0;
-      border-inline-end: 1px solid var(--border);
     }
 
     tbody tr:hover td,
     tbody tr:hover th {
-      background: var(--surface-alt);
+      background: var(--band-bg);
+    }
+
+    .band-tinted tbody tr:hover td,
+    .band-tinted tbody tr:hover th {
+      background: var(--bg);
     }
 
     tbody tr:last-child td,
@@ -581,109 +993,42 @@
       display: none;
     }
 
-    /* 7-day cards */
-    .days-container {
-      container: days / inline-size;
-    }
-
-    .days-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.6rem;
-    }
-
-    @container days (inline-size > 34rem) {
-      .days-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @container days (inline-size > 54rem) {
-      .days-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .day-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.85rem;
-      display: grid;
-      gap: 0.35rem;
-    }
-
-    .day-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-    }
-
-    .day-name {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .day-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.12rem 0.45rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-    }
-
-    .day-badge-ml {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: var(--warn-border);
-    }
-
-    .day-badge-live {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-color: currentColor;
-    }
-
-    .day-temp {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .day-meta {
-      font-size: 0.79rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 0.65rem;
-    }
-
     .loading-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem 1.25rem;
-      text-align: center;
+      padding-block: 4rem;
       color: var(--muted);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.1rem;
     }
 
     .error-box {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      color: var(--danger-text);
+      margin-block: 2rem;
+      padding: 1rem 1.25rem;
       border-radius: var(--radius);
-      padding: 1rem 1.1rem;
+      border-inline-start: 3px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      max-inline-size: 65ch;
     }
 
     .app-footer {
-      margin-block-start: 1.5rem;
-      padding-block-start: 1rem;
-      border-block-start: 1px solid var(--border);
-      font-size: 0.8rem;
+      padding-block: 2rem 1rem;
+      border-block-start: 2px solid var(--text);
+      font-size: 0.85rem;
       color: var(--muted);
-      text-align: center;
+      line-height: 1.6;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem 3rem;
+    }
+
+    @media (min-width: 44rem) {
+      .footer-grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      }
     }
 
     .sr-only {
@@ -704,160 +1049,232 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div class="brand">
-        <img src="./icon.svg" alt="" class="brand-icon" width="42" height="42">
-        <div>
-          <h1>Sterzing &amp; Rosskopf Wetter</h1>
-          <p class="meta-line" id="updated-line">Lade aktuelle Prognosedaten …</p>
+  <header class="masthead-wrap">
+    <div class="container">
+      <div class="masthead-rail">
+        <div class="rail-left">
+          <span>WIPPTAL &middot; SÜDTIROL</span>
+          <span>46°53′N 11°26′E</span>
+          <span id="rail-run-info">MODELLLAUF --</span>
+        </div>
+        <div class="rail-right">
+          <span id="offline-tag" class="status-tag status-tag-warn" hidden>Offline-Cache</span>
+          <span id="global-mode-tag" class="status-tag" hidden>--</span>
+          <button type="button" id="refresh-btn" class="btn btn-ghost-sm">Messdaten neu laden</button>
         </div>
       </div>
-      <div class="header-actions">
-        <span id="global-mode-pill" class="pill pill-proxy" hidden>--</span>
-        <span id="offline-pill" class="pill pill-offline" hidden>Offline-Cache</span>
-        <button type="button" id="refresh-btn" class="btn" aria-label="Vorhersage neu laden">
-          &#x21bb; Aktualisieren
-        </button>
+      <div class="masthead-title-row">
+        <div>
+          <h1>Sterzing &amp; Rosskopf</h1>
+          <p class="masthead-deck">Lokaler Wetterbericht für Talboden (939&nbsp;m) und Bergstation (1.860&nbsp;m) &ndash; gespeist aus amtlichen Messwerten und sechs Wettermodellen.</p>
+        </div>
+        <p class="mono" style="margin:0; font-size:0.8rem; color:var(--muted);" id="updated-line">Lade Stand …</p>
       </div>
-    </header>
-
-    <div role="tablist" class="tablist" aria-label="Standortauswahl">
-      <button type="button" role="tab" id="tab-sterzing" aria-selected="true" tabindex="0">
-        <span class="tab-title">Sterzing Stadt (939 m)</span>
-        <span class="tab-sub">Station 37100MS &middot; ML + Trend</span>
-      </button>
-      <button type="button" role="tab" id="tab-rosskopf" aria-selected="false" tabindex="-1">
-        <span class="tab-title">Rosskopf Bergstation (1.860 m)</span>
-        <span class="tab-sub">Proxy &middot; Kein ML-Training</span>
-      </button>
     </div>
+    <div class="tablist-band">
+      <div class="container">
+        <div role="tablist" class="tablist" aria-label="Standortauswahl">
+          <button type="button" role="tab" id="tab-sterzing" aria-selected="true" tabindex="0">
+            <span class="tab-title">Sterzing Talboden</span>
+            <span class="tab-sub">939 m &middot; Station 37100MS</span>
+          </button>
+          <button type="button" role="tab" id="tab-rosskopf" aria-selected="false" tabindex="-1">
+            <span class="tab-title">Rosskopf Bergstation</span>
+            <span class="tab-sub">1.860 m &middot; Rohmodell-Proxy</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
 
+  <div class="container">
     <div id="loading-state" class="loading-box" role="status" aria-live="polite">
-      Lade <code>forecast.json</code> …
+      Lade aktuelle Wetterdaten …
     </div>
     <div id="error-state" class="error-box" role="alert" hidden></div>
+  </div>
 
-    <main id="app-main" hidden>
-      <!-- Tab 1: Sterzing -->
-      <section role="tabpanel" id="panel-sterzing" aria-labelledby="tab-sterzing">
-        <div class="panel-inner">
+  <main id="app-main" hidden>
+    <!-- Tab 1: Sterzing -->
+    <section role="tabpanel" id="panel-sterzing" aria-labelledby="tab-sterzing">
+      <div class="band">
+        <div class="container lead-container">
           <div id="sterzing-status-banner"></div>
-
-          <section class="card kpi-container" aria-labelledby="obs-heading">
-            <div class="card-header">
-              <div>
-                <h2 id="obs-heading">Aktuelle Messung &ndash; Sterzing <code>37100MS</code></h2>
-                <p class="card-sub" id="obs-time-line">Südtirol Open Data (SIAG)</p>
+          <div class="lead-grid">
+            <div>
+              <div class="kicker" id="obs-kicker">Station 37100MS &middot; Südtirol Open Data</div>
+              <div class="hero-temp-wrap">
+                <div class="hero-temp" id="sterzing-obs-temp">--</div>
+                <div class="hero-unit-meta" id="sterzing-obs-meta">Gemessen am Talboden</div>
               </div>
-              <span class="pill pill-live">Ground Truth</span>
+              <p class="hero-dispatch" id="sterzing-dispatch"></p>
+              <dl class="telemetry-grid" id="sterzing-obs-list"></dl>
             </div>
-            <div class="kpi-grid" id="sterzing-obs-kpis"></div>
-          </section>
-
-          <section class="card kpi-container" aria-labelledby="st-48h-heading">
-            <div class="card-header">
-              <div>
-                <h2 id="st-48h-heading">0&ndash;48 Stunden &ndash; Prognoseverlauf</h2>
-                <p class="card-sub" id="st-48h-sub">Vergleich ML-Vorhersage mit Rohmodell-Spanne</p>
+            <figure class="elevation-figure">
+              <div class="elevation-header">
+                <span class="elevation-title">Höhenprofil Sterzing &ndash; Rosskopf</span>
+                <span class="elevation-scale">700 &ndash; 2.200 m ü.&nbsp;M.</span>
               </div>
+              <div id="sterzing-elevation-svg"></div>
+              <figcaption class="elevation-caption" id="sterzing-elevation-caption"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="band band-tinted">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Verlauf der nächsten 48 Stunden</h2>
+              <p class="section-lead" id="st-48h-sub">Vergleich zwischen korrigierter Prognose und der Spanne aller sechs Rohmodelle.</p>
             </div>
-            <div class="kpi-grid" id="sterzing-48h-kpis" style="margin-block-end: 0.9rem;"></div>
-            <div class="chart-box" id="sterzing-chart"></div>
-            <div class="chart-legend" id="sterzing-chart-legend"></div>
-          </section>
-
-          <section class="card" aria-labelledby="st-table-heading">
-            <div class="card-header">
-              <div>
-                <h2 id="st-table-heading">Stündliche Werte &amp; Modellvergleich (0&ndash;48 h)</h2>
-                <p class="card-sub">Auf kleinen Bildschirmen horizontal wischbar</p>
-              </div>
-              <button type="button" class="btn" id="toggle-st-models" aria-pressed="false">
-                Alle 6 Einzelmodelle einblenden
-              </button>
+          </div>
+          <div class="chart-meta-bar" id="sterzing-48h-strip"></div>
+          <div class="scrub-readout" id="sterzing-scrub-readout" aria-live="polite"></div>
+          <div class="chart-box" id="sterzing-chart"></div>
+          <div class="chart-legend" id="sterzing-chart-legend"></div>
+          <div class="spread-strip">
+            <div class="spread-strip-head">
+              <span class="spread-strip-title">Modellvergleich zur ausgewählten Stunde</span>
+              <span class="spread-strip-sub" id="st-spread-hour-label">Fahre über das Diagramm, um jede Stunde zu prüfen</span>
             </div>
-            <div tabindex="0" role="region" aria-labelledby="st-table-heading" class="table-wrapper" id="sterzing-hourly-wrapper"></div>
-          </section>
+            <div id="sterzing-model-strip"></div>
+          </div>
+        </div>
+      </div>
 
-          <section class="card days-container" aria-labelledby="st-7d-heading">
-            <div class="card-header">
-              <div>
-                <h2 id="st-7d-heading">7-Tage-Ausblick &ndash; Sterzing</h2>
-                <p class="card-sub">Tag 1&ndash;2: ML/Beta-Fokus &middot; Tag 3&ndash;7: unkorrigierter Multi-Modell-Trend</p>
-              </div>
+      <div class="band">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>7-Tage-Ausblick</h2>
+              <p class="section-lead">Die ersten zwei Tage folgen der Kurzfrist-Korrektur, Tag&nbsp;3 bis&nbsp;7 zeigen den unkorrigierten Multi-Modell-Trend. Die dünne Linie markiert die volle Streuung der sechs Modelle.</p>
             </div>
-            <div class="days-grid" id="sterzing-daily"></div>
-          </section>
+          </div>
+          <ul class="ledger" id="sterzing-daily"></ul>
+        </div>
+      </div>
 
-          <section class="card" aria-labelledby="ml-metrics-heading">
-            <div class="card-header">
-              <div>
-                <h2 id="ml-metrics-heading">ML-Qualität &amp; Rohmodell-Baseline (MAE / RMSE)</h2>
-                <p class="card-sub" id="ml-metrics-sub">Laufende Kontrolle gegen Drift und Ausreißer</p>
-              </div>
+      <div class="band band-tinted">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="st-table-heading">Stündliche Mess- und Modellwerte</h2>
+              <p class="section-lead">Alle 48 Prognosestunden kompakt als Tabelle; auf schmalen Bildschirmen seitlich scrollbar.</p>
+            </div>
+            <button type="button" class="btn" id="toggle-st-models" aria-pressed="false">
+              Einzelmodelle in Tabelle zeigen
+            </button>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="st-table-heading" class="table-wrapper" id="sterzing-hourly-wrapper"></div>
+        </div>
+      </div>
+
+      <div class="band band-last">
+        <div class="container">
+          <div class="split-40-60">
+            <div>
+              <h2 id="ml-metrics-heading">Modellgüte &amp; automatisches Fallback</h2>
+              <p class="section-lead" id="ml-metrics-sub">Laufende Kontrolle gegen den unkorrigierten Rohmodell-Median.</p>
+              <p class="section-lead">Überschreitet der mittlere Fehler (MAE) 105&nbsp;% der Rohmodell-Baseline oder treten unplausible Ausreißer auf, fällt die Prognose automatisch auf den Rohmodell-Median zurück.</p>
             </div>
             <div tabindex="0" role="region" aria-labelledby="ml-metrics-heading" class="table-wrapper" id="ml-metrics-wrapper"></div>
-          </section>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Tab 2: Rosskopf -->
-      <section role="tabpanel" id="panel-rosskopf" aria-labelledby="tab-rosskopf" hidden>
-        <div class="panel-inner">
-          <div class="banner banner-warn" role="note" id="rosskopf-disclaimer-banner">
-            <div class="banner-title">
+    <!-- Tab 2: Rosskopf -->
+    <section role="tabpanel" id="panel-rosskopf" aria-labelledby="tab-rosskopf" hidden>
+      <div class="band">
+        <div class="container lead-container">
+          <div class="notice-bar notice-warn" role="note" id="rosskopf-disclaimer-banner">
+            <div class="notice-head">
               <span>Hinweis zur Bergstation Rosskopf (1.860 m)</span>
-              <span class="pill pill-proxy">Proxy &middot; ml_enabled: false</span>
+              <span class="status-tag status-tag-warn">ml_enabled: false</span>
             </div>
             <p id="rosskopf-disclaimer-text"></p>
           </div>
-
-          <section class="card kpi-container" aria-labelledby="rk-compare-heading">
-            <div class="card-header">
-              <div>
-                <h2 id="rk-compare-heading">Höhenvergleich: Rosskopf (1.860 m) vs. Sterzing Tal (939 m)</h2>
-                <p class="card-sub">Unkorrigierter Multi-Modell-Median und Modellspanne (+921 m Höhendifferenz)</p>
+          <div class="lead-grid">
+            <div>
+              <div class="kicker">Bergstation Proxy &middot; 1.860 m ü.&nbsp;M.</div>
+              <div class="hero-temp-wrap">
+                <div class="hero-temp" id="rosskopf-main-temp">--</div>
+                <div class="hero-unit-meta" id="rosskopf-main-meta">Median der 6 Rohmodelle</div>
               </div>
-              <span class="pill pill-proxy" id="rk-snowline-pill">--</span>
+              <p class="hero-dispatch" id="rosskopf-dispatch"></p>
+              <dl class="telemetry-grid" id="rosskopf-compare-list"></dl>
             </div>
-            <div class="kpi-grid" id="rosskopf-kpis" style="margin-block-end: 0.9rem;"></div>
-            <div class="chart-box" id="rosskopf-chart"></div>
-            <div class="chart-legend" id="rosskopf-chart-legend"></div>
-          </section>
-
-          <section class="card" aria-labelledby="rk-table-heading">
-            <div class="card-header">
-              <div>
-                <h2 id="rk-table-heading">Stündlicher Multi-Modell-Vergleich (0&ndash;48 h)</h2>
-                <p class="card-sub">Alle 6 unkorrigierten Rohmodelle auf 1.860 m</p>
+            <figure class="elevation-figure">
+              <div class="elevation-header">
+                <span class="elevation-title">Höhenprofil Sterzing &ndash; Rosskopf</span>
+                <span class="elevation-scale">700 &ndash; 2.200 m ü.&nbsp;M.</span>
               </div>
-              <button type="button" class="btn" id="toggle-rk-models" aria-pressed="true">
-                Einzelmodelle ausblenden
-              </button>
-            </div>
-            <div tabindex="0" role="region" aria-labelledby="rk-table-heading" class="table-wrapper" id="rosskopf-hourly-wrapper"></div>
-          </section>
-
-          <section class="card days-container" aria-labelledby="rk-7d-heading">
-            <div class="card-header">
-              <div>
-                <h2 id="rk-7d-heading">7-Tage-Bergtrend &ndash; Rosskopf (1.860 m)</h2>
-                <p class="card-sub">Durchgängig unkorrigierter Multi-Modell-Proxy (kein ML-Training)</p>
-              </div>
-            </div>
-            <div class="days-grid" id="rosskopf-daily"></div>
-          </section>
+              <div id="rosskopf-elevation-svg"></div>
+              <figcaption class="elevation-caption" id="rosskopf-elevation-caption"></figcaption>
+            </figure>
+          </div>
         </div>
-      </section>
-    </main>
+      </div>
 
-    <footer class="app-footer">
-      0-&euro; Open-Data-Projekt: Messwerte <strong>Südtirol Open Data (SIAG)</strong> &middot; Modelle <strong>Open-Meteo</strong>
-      (ICON-D2, ICON-CH1, AROME HD, ICON-EU, ECMWF IFS &amp; AIFS).<br>
-      Statische WebApp mit relativen Pfaden (GitHub Pages &amp; Synology Web Station kompatibel).
-    </footer>
-  </div>
+      <div class="band band-tinted">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Modellspanne 0&ndash;48 Stunden (1.860 m)</h2>
+              <p class="section-lead">Ungefiltertes Minimum bis Maximum aller sechs Modelle auf Bergstationshöhe &ndash; ohne ML-Nachbearbeitung.</p>
+            </div>
+          </div>
+          <div class="chart-meta-bar" id="rosskopf-48h-strip"></div>
+          <div class="scrub-readout" id="rosskopf-scrub-readout" aria-live="polite"></div>
+          <div class="chart-box" id="rosskopf-chart"></div>
+          <div class="chart-legend" id="rosskopf-chart-legend"></div>
+          <div class="spread-strip">
+            <div class="spread-strip-head">
+              <span class="spread-strip-title">Alle sechs Rohmodelle zur ausgewählten Stunde</span>
+              <span class="spread-strip-sub" id="rk-spread-hour-label">Fahre über das Diagramm, um jede Stunde zu prüfen</span>
+            </div>
+            <div id="rosskopf-model-strip"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>7-Tage-Bergtrend</h2>
+              <p class="section-lead">Durchgängig unkorrigierter Multi-Modell-Proxy. Die dünne Linie zeigt die volle Modellstreuung pro Tag.</p>
+            </div>
+          </div>
+          <ul class="ledger" id="rosskopf-daily"></ul>
+        </div>
+      </div>
+
+      <div class="band band-tinted band-last">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="rk-table-heading">Stündlicher Modellvergleich (0&ndash;48 h)</h2>
+              <p class="section-lead">Alle sechs Rohmodelle im direkten Vergleich für die Bergstation Rosskopf.</p>
+            </div>
+            <button type="button" class="btn" id="toggle-rk-models" aria-pressed="true">
+              Einzelmodelle ausblenden
+            </button>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="rk-table-heading" class="table-wrapper" id="rosskopf-hourly-wrapper"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-grid">
+      <p><strong>Datenquellen:</strong> Amtliche Messwerte über Südtirol Open Data (SIAG, Station <code>37100MS</code>). Modellläufe über Open-Meteo (ICON-D2, ICON-CH1, AROME&nbsp;HD, ICON-EU, ECMWF IFS &amp; AIFS).</p>
+      <p>Automatisierte Aktualisierung alle drei Stunden. Statische WebApp mit relativen Pfaden für GitHub Pages und Synology Web Station.</p>
+    </div>
+  </footer>
 
   <script type="module" src="./app.js"></script>
 </body>
