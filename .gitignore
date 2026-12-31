@@ -1,0 +1,32 @@
+# SQLite-Datenbank und komprimierte Archive niemals ins Git-Repository committen
+# (werden als rollendes GitHub Release Asset gespeichert: data-latest / weather_archive.sqlite.gz)
+data/*.sqlite
+data/*.sqlite3
+data/*.sqlite.gz
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+*.sqlite
+*.sqlite.gz
+!data/.gitkeep
+
+# Python-Caches und virtuelle Umgebungen
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Geheimnisse & lokale Umgebungsdateien (Public Repo!)
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Betriebssystem- und Editor-Dateien
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
