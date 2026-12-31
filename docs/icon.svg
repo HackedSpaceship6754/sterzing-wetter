@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sterzing und Rosskopf Wetter">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f3c66"/>
+      <stop offset="100%" stop-color="#1d6fa5"/>
+    </linearGradient>
+    <linearGradient id="peakFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172434"/>
+      <stop offset="100%" stop-color="#0d1520"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <!-- Sonne -->
+  <circle cx="364" cy="148" r="54" fill="#fbbf24"/>
+  <!-- Hinterer Gipfel (Rosskopf) -->
+  <polygon points="92,412 248,176 404,412" fill="#2c4a6b"/>
+  <!-- Schneekappe Rosskopf -->
+  <polygon points="248,176 202,246 226,236 248,258 272,238 294,246" fill="#f1f5f9"/>
+  <!-- Vorderer Gipfel & Talprofil -->
+  <polygon points="18,412 152,254 276,412" fill="#1e324a"/>
+  <polygon points="210,412 346,242 494,412" fill="url(#peakFront)"/>
+  <polygon points="346,242 308,290 330,282 346,300 364,282 384,290" fill="#e2e8f0"/>
+  <!-- Talboden Sterzing -->
+  <path d="M0,404 Q140,428 256,408 T512,404 L512,512 L0,512 Z" fill="#0d1520"/>
+  <rect x="64" y="426" width="384" height="10" rx="5" fill="#38bdf8" opacity="0.85"/>
+  <!-- Schneeflocke / Akzent -->
+  <circle cx="132" cy="142" r="9" fill="#e0f2fe" opacity="0.9"/>
+  <circle cx="164" cy="116" r="6" fill="#e0f2fe" opacity="0.75"/>
+  <circle cx="106" cy="112" r="5" fill="#e0f2fe" opacity="0.65"/>
+</svg>
